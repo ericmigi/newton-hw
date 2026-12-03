@@ -1,0 +1,10 @@
+(version 1)
+# JLCPCB limits that KiCad's board-wide minimums cannot express (reference/jlc/pages/pcb-capabilities.txt).
+(rule "plated hole to other copper"
+  (constraint hole_clearance (min 0.3mm))
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'"))
+# 0.09 mm is JLC's multilayer minimum (pcb-capabilities.txt: "Multilayer: 0.09 / 0.09 mm"; pad to trace "min. 0.09 mm
+# for multilayer boards").  One track beside U14 pin 32 sits at 0.098 mm.
+(rule "pad to track"
+  (constraint clearance (min 0.09mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Track'"))

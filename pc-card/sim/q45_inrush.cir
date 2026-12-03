@@ -1,0 +1,37 @@
+* Q4 / Q5 - attach inrush.  usb=1: VBUS steps, through D2 (slot unpowered).
+*           usb=0: VCC_SLOT steps (10u directly on it), through D1 (USB unplugged).
+* ngspice -b q45_inrush.cir
+.param usb = 1
+.param rsrc = 0.1
+.param lsrc = 50n
+.param vstep = 5
+.param trise = 10u
+.include board.inc
+Vs src 0 PWL(0 0 10u 0 {10u+trise} {vstep})
+Rs src n1 {rsrc}
+Ls n1 n2 {lsrc}
+Vm n2 n3 0
+Rju n3 vbus {usb > 0.5 ? 1m : 1G}
+Rjs n3 vslot {usb > 0.5 ? 1G : 1m}
+Rub vbus 0 1MEG
+Rsb vslot 0 1MEG
+Bg1 g1 0 V = i(Vm) > 0.1 ? i(Vm) : 0
+Bg2 g2 0 V = i(Vm) > 0.1 ? 1 : 0
+.control
+tran 0.1u 30m 0 1u
+meas tran i_peak max i(Vm) from=0 to=10m
+meas tran q_100us integ i(Vm) from=10u to=110u
+meas tran q_1ms integ i(Vm) from=10u to=1.01m
+meas tran q_10ms integ i(Vm) from=10u to=10m
+meas tran q_gt100mA integ v(g1) from=0 to=10m
+meas tran t_gt100mA integ v(g2) from=0 to=10m
+meas tran vport_max max v(n3) from=0 to=10m
+meas tran v5_max max v(v5) from=0 to=10m
+meas tran t_buck when v(buckrun)=0.5 rise=1
+meas tran i_peak_buck max i(Vm) from=15m to=30m
+meas tran q_gt100mA_buck integ v(g1) from=15m to=30m
+meas tran t_gt100mA_buck integ v(g2) from=15m to=30m
+meas tran i_end find i(Vm) at=29.9m
+meas tran t_runv integ v(runv) from=0 to=30m
+.endc
+.end

@@ -1,0 +1,206 @@
+# SymbiYosys tasks for linkcard.v.  Run with: make -C fpga formal   (results and reasons: REPORT.md)
+#
+# linkcard_f.v is linkcard.v with linkcard_props.v included before its endmodule (made by the Makefile);
+# linkcard_top.v puts the data pins on an internal net, which is cut free below.  One task per property
+# group, so that each has its own verdict.  Every task is an unbounded proof by PDR (abc pdr).
+#   <name>       single-clock model: inputs change once per clk; armed's asynchronous clear acts at once
+#   <name>_mc    multiclock model: clk is one more free input, every input may change between its edges
+#   <name>_host, _gapN, _as    the same property under the assumption A_HOST, A_GAP=N, A_ARMED_STABLE
+# Tasks under "expected to FAIL" are the findings: the Makefile's run is green when every task ends
+# as REPORT.md says it does.  A task there that starts to pass means the finding has been fixed.
+# This file is generated text kept by hand: the lists are short enough.
+[tasks]
+# proven
+pins
+d_frame
+d_tie
+d_k3
+i
+i_latch
+e_h2m
+g_seq
+h
+x_hold
+x_armed
+x_tail4
+x_wrdata
+e_m2h_gap3
+f_pop_gap3
+f_had_data_gap3
+x_flush_gap1
+x_flush_host
+e_m2h_cmdgap3
+f_pop_cmdgap3
+d_strict_as
+# proven, multiclock
+pins_mc
+d_frame_mc
+d_tie_mc
+d_k3_mc
+i_mc
+i_latch_mc
+e_h2m_mc
+g_seq_mc
+h_mc
+x_hold_mc
+x_armed_mc
+x_tail4_mc
+x_wrdata_mc
+# were findings (queue underflow after a flush, a byte surviving a one-clock reset); proven since the fix of 2026-12-01
+d_k2
+e_m2h
+e_m2h_host
+e_m2h_gap2
+f_pop
+f_pop_host
+f_pop_gap2
+f_had
+f_had_data
+f_had_data_host
+x_flush
+g_seq1
+# expected to FAIL (findings and the limits of the assumptions)
+d_strict xfail
+d_strict_host xfail
+x_tail3 xfail
+# reachability: each must FAIL (see linkcard_props.v, REACH)
+reach_0 xfail
+reach_1 xfail
+reach_2 xfail
+reach_3 xfail
+reach_4 xfail
+reach_5 xfail
+reach_6 xfail
+reach_7 xfail
+reach_8 xfail
+reach_9 xfail
+reach_10 xfail
+reach_11 xfail
+reach_12 xfail
+reach_13 xfail
+reach_14 xfail
+reach_15 xfail
+reach_16 xfail
+reach_1_mc xfail
+# gate level (gate_top.v): must pass; gate_neg is the method's self-test and must FAIL
+gate gl
+gate_neg gl xfail
+
+[options]
+mode prove
+aigsmt z3
+xfail: expect fail
+reach_1_mc: multiclock on
+pins_mc: multiclock on
+d_frame_mc: multiclock on
+d_tie_mc: multiclock on
+d_k3_mc: multiclock on
+i_mc: multiclock on
+i_latch_mc: multiclock on
+e_h2m_mc: multiclock on
+g_seq_mc: multiclock on
+h_mc: multiclock on
+x_hold_mc: multiclock on
+x_armed_mc: multiclock on
+x_tail4_mc: multiclock on
+x_wrdata_mc: multiclock on
+
+[engines]
+abc pdr
+
+[script]
+pins: read_verilog -formal -DP_A -DP_B -DP_C -DP_D_PINS -DP_G_PINS -DP_X_PINS linkcard_f.v linkcard_top.v
+d_frame: read_verilog -formal -DP_D_FRAME linkcard_f.v linkcard_top.v
+d_tie: read_verilog -formal -DP_D_TIE linkcard_f.v linkcard_top.v
+d_k3: read_verilog -formal -DP_D_K=3 linkcard_f.v linkcard_top.v
+i: read_verilog -formal -DP_I linkcard_f.v linkcard_top.v
+i_latch: read_verilog -formal -DP_I_LATCH linkcard_f.v linkcard_top.v
+e_h2m: read_verilog -formal -DP_E_H2M linkcard_f.v linkcard_top.v
+g_seq: read_verilog -formal -DP_G_SEQ linkcard_f.v linkcard_top.v
+h: read_verilog -formal -DP_H linkcard_f.v linkcard_top.v
+x_hold: read_verilog -formal -DP_X_HOLD linkcard_f.v linkcard_top.v
+x_armed: read_verilog -formal -DP_X_ARMED linkcard_f.v linkcard_top.v
+x_tail4: read_verilog -formal -DP_X_TAIL=4 linkcard_f.v linkcard_top.v
+x_wrdata: read_verilog -formal -DP_X_WRDATA linkcard_f.v linkcard_top.v
+e_m2h_gap3: read_verilog -formal -DP_E_M2H -DA_GAP=3 linkcard_f.v linkcard_top.v
+f_pop_gap3: read_verilog -formal -DP_F_POP -DA_GAP=3 linkcard_f.v linkcard_top.v
+f_had_data_gap3: read_verilog -formal -DP_F_HAD_DATA -DA_GAP=3 linkcard_f.v linkcard_top.v
+x_flush_gap1: read_verilog -formal -DP_X_FLUSH -DA_GAP=1 linkcard_f.v linkcard_top.v
+x_flush_host: read_verilog -formal -DP_X_FLUSH -DA_HOST linkcard_f.v linkcard_top.v
+d_strict_as: read_verilog -formal -DP_D_STRICT -DA_ARMED_STABLE linkcard_f.v linkcard_top.v
+pins_mc: read_verilog -formal -DP_A -DP_B -DP_C -DP_D_PINS -DP_G_PINS -DP_X_PINS linkcard_f.v linkcard_top.v
+d_frame_mc: read_verilog -formal -DP_D_FRAME linkcard_f.v linkcard_top.v
+d_tie_mc: read_verilog -formal -DP_D_TIE linkcard_f.v linkcard_top.v
+d_k3_mc: read_verilog -formal -DP_D_K=3 linkcard_f.v linkcard_top.v
+i_mc: read_verilog -formal -DP_I linkcard_f.v linkcard_top.v
+i_latch_mc: read_verilog -formal -DP_I_LATCH linkcard_f.v linkcard_top.v
+e_h2m_mc: read_verilog -formal -DP_E_H2M linkcard_f.v linkcard_top.v
+g_seq_mc: read_verilog -formal -DP_G_SEQ linkcard_f.v linkcard_top.v
+h_mc: read_verilog -formal -DP_H linkcard_f.v linkcard_top.v
+x_hold_mc: read_verilog -formal -DP_X_HOLD linkcard_f.v linkcard_top.v
+x_armed_mc: read_verilog -formal -DP_X_ARMED linkcard_f.v linkcard_top.v
+x_tail4_mc: read_verilog -formal -DP_X_TAIL=4 linkcard_f.v linkcard_top.v
+x_wrdata_mc: read_verilog -formal -DP_X_WRDATA linkcard_f.v linkcard_top.v
+d_strict: read_verilog -formal -DP_D_STRICT linkcard_f.v linkcard_top.v
+d_k2: read_verilog -formal -DP_D_K=2 linkcard_f.v linkcard_top.v
+d_strict_host: read_verilog -formal -DP_D_STRICT -DA_HOST linkcard_f.v linkcard_top.v
+e_m2h: read_verilog -formal -DP_E_M2H linkcard_f.v linkcard_top.v
+e_m2h_host: read_verilog -formal -DP_E_M2H -DA_HOST linkcard_f.v linkcard_top.v
+e_m2h_gap2: read_verilog -formal -DP_E_M2H -DA_GAP=2 linkcard_f.v linkcard_top.v
+f_pop: read_verilog -formal -DP_F_POP linkcard_f.v linkcard_top.v
+f_pop_host: read_verilog -formal -DP_F_POP -DA_HOST linkcard_f.v linkcard_top.v
+f_pop_gap2: read_verilog -formal -DP_F_POP -DA_GAP=2 linkcard_f.v linkcard_top.v
+f_had: read_verilog -formal -DP_F_HAD linkcard_f.v linkcard_top.v
+f_had_data: read_verilog -formal -DP_F_HAD_DATA linkcard_f.v linkcard_top.v
+f_had_data_host: read_verilog -formal -DP_F_HAD_DATA -DA_HOST linkcard_f.v linkcard_top.v
+x_flush: read_verilog -formal -DP_X_FLUSH linkcard_f.v linkcard_top.v
+g_seq1: read_verilog -formal -DP_G_SEQ1 linkcard_f.v linkcard_top.v
+x_tail3: read_verilog -formal -DP_X_TAIL=3 linkcard_f.v linkcard_top.v
+e_m2h_cmdgap3: read_verilog -formal -DP_E_M2H -DA_GAP_CMD=3 linkcard_f.v linkcard_top.v
+f_pop_cmdgap3: read_verilog -formal -DP_F_POP -DA_GAP_CMD=3 linkcard_f.v linkcard_top.v
+reach_16: read_verilog -formal -DREACH=16 linkcard_f.v linkcard_top.v
+reach_1_mc: read_verilog -formal -DREACH=1 linkcard_f.v linkcard_top.v
+reach_0: read_verilog -formal -DREACH=0 linkcard_f.v linkcard_top.v
+reach_1: read_verilog -formal -DREACH=1 linkcard_f.v linkcard_top.v
+reach_2: read_verilog -formal -DREACH=2 linkcard_f.v linkcard_top.v
+reach_3: read_verilog -formal -DREACH=3 linkcard_f.v linkcard_top.v
+reach_4: read_verilog -formal -DREACH=4 linkcard_f.v linkcard_top.v
+reach_5: read_verilog -formal -DREACH=5 linkcard_f.v linkcard_top.v
+reach_6: read_verilog -formal -DREACH=6 linkcard_f.v linkcard_top.v
+reach_7: read_verilog -formal -DREACH=7 linkcard_f.v linkcard_top.v
+reach_8: read_verilog -formal -DREACH=8 linkcard_f.v linkcard_top.v
+reach_9: read_verilog -formal -DREACH=9 linkcard_f.v linkcard_top.v
+reach_10: read_verilog -formal -DREACH=10 linkcard_f.v linkcard_top.v
+reach_11: read_verilog -formal -DREACH=11 linkcard_f.v linkcard_top.v
+reach_12: read_verilog -formal -DREACH=12 linkcard_f.v linkcard_top.v
+reach_13: read_verilog -formal -DREACH=13 linkcard_f.v linkcard_top.v
+reach_14: read_verilog -formal -DREACH=14 linkcard_f.v linkcard_top.v
+reach_15: read_verilog -formal -DREACH=15 linkcard_f.v linkcard_top.v
+~gl: prep -top linkcard_top
+~gl: flatten
+# the design may read anything on its data pins, at any time
+~gl: cutpoint w:d
+# ---- gate level: the netlist synth_ice40 makes of top.v, as "make synth" does
+gl: read_verilog top.v linkcard.v
+gl: synth_ice40 -top top
+# every driver of the data pins must be a tristate buffer, one per bit (a nested "? : z" once became an
+# always-on mux, which the conflict assertions of tribuf -formal cannot see)
+gl: select -assert-count 8 top/w:d %ci1 t:$_TBUF_ %i
+gl: select -assert-none top/w:d %ci1 top/w:d %d t:$_TBUF_ %d
+# the PLL becomes gate_top.v's stand-in, the other cells their simulation models
+gl: chtype -set SB_PLL40_PAD top/c:pll
+gl: delete =A:blackbox
+gl: read_verilog -overwrite -DICE40_U +/ice40/cells_sim.v
+gate: read_verilog -formal -overwrite gate_top.v
+gate_neg: read_verilog -formal -overwrite -DGATE_NEGATIVE gate_top.v
+gl: prep -top gate_top
+gl: flatten
+gl: tribuf -formal
+
+[files]
+../build/formal/linkcard_f.v
+formal/linkcard_props.v
+formal/linkcard_top.v
+formal/gate_top.v
+top.v
+linkcard.v

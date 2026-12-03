@@ -1,0 +1,3806 @@
+{
+  "configured": true,
+  "codes": [
+    "C11702",
+    "C141836",
+    "C1548",
+    "C155645",
+    "C160403",
+    "C160404",
+    "C165948",
+    "C19702",
+    "C20625731",
+    "C20917",
+    "C2149796",
+    "C22775",
+    "C2286",
+    "C236672",
+    "C23733",
+    "C25105",
+    "C25117",
+    "C25741",
+    "C25744",
+    "C25768",
+    "C25779",
+    "C25879",
+    "C25900",
+    "C25905",
+    "C266609",
+    "C2678152",
+    "C27643",
+    "C2909343",
+    "C3040877",
+    "C307331",
+    "C326786",
+    "C39843328",
+    "C42394092",
+    "C42411119",
+    "C48442",
+    "C49451547",
+    "C6082",
+    "C720477",
+    "C7519",
+    "C8598",
+    "C964122",
+    "C98190"
+  ],
+  "data": [
+    {
+      "componentCode": "C42394092",
+      "componentModel": "TPS3808G01DBVR-TP",
+      "componentBrandEn": "TECH PUBLIC(台舟)",
+      "componentSpecification": "SOT-23-6",
+      "firstTypeName": null,
+      "secondTypeName": null,
+      "libraryType": "expand",
+      "description": "SOT-23-6 Supervisor and Reset ICs ROHS",
+      "datasheetUrl": null,
+      "solderJointCount": 6,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.179
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.1427
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.1271
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2499,
+          "unitPrice": 0.1077
+        },
+        {
+          "startQuantity": 2500,
+          "endQuantity": 4999,
+          "unitPrice": 0.094
+        },
+        {
+          "startQuantity": 5000,
+          "endQuantity": -1,
+          "unitPrice": 0.0887
+        }
+      ],
+      "stockCount": 2706,
+      "parameters": [
+        {
+          "parameterName": "Output Type",
+          "parameterValue": "Open-drain"
+        },
+        {
+          "parameterName": "Threshold Voltage",
+          "parameterValue": "1V"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+125℃"
+        },
+        {
+          "parameterName": "Number of Voltages Monitored",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Reset Active Level",
+          "parameterValue": "Active Low"
+        },
+        {
+          "parameterName": "Reset Timeout",
+          "parameterValue": "20ms"
+        },
+        {
+          "parameterName": "ChipType",
+          "parameterValue": "Voltage monitor"
+        },
+        {
+          "parameterName": "Voltage - Supply",
+          "parameterValue": "1.7V~6.5V"
+        },
+        {
+          "parameterName": "Quiescent Current",
+          "parameterValue": "2.8uA"
+        },
+        {
+          "parameterName": "Function",
+          "parameterValue": "Manual reset input"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "-",
+      "rohsFlag": true,
+      "dataManualUrl": null,
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": ""
+    },
+    {
+      "componentCode": "C49451547",
+      "componentModel": "RMC20452T",
+      "componentBrandEn": "Raspberry Pi(树莓派)",
+      "componentSpecification": "SMD,16.5x14.5mm",
+      "firstTypeName": null,
+      "secondTypeName": null,
+      "libraryType": "expand",
+      "description": "-30℃~+70℃ 2.4GHz 271mA 3V~4.8V 43mA On-board PCB Antenna SPI SMD,16.5x14.5mm RF Modules ROHS",
+      "datasheetUrl": null,
+      "solderJointCount": 21,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 9,
+          "unitPrice": 6.5564
+        },
+        {
+          "startQuantity": 10,
+          "endQuantity": 11,
+          "unitPrice": 6.3991
+        },
+        {
+          "startQuantity": 12,
+          "endQuantity": 13,
+          "unitPrice": 6.3991
+        },
+        {
+          "startQuantity": 14,
+          "endQuantity": 15,
+          "unitPrice": 6.3991
+        },
+        {
+          "startQuantity": 16,
+          "endQuantity": 17,
+          "unitPrice": 6.3991
+        },
+        {
+          "startQuantity": 18,
+          "endQuantity": -1,
+          "unitPrice": 6.3991
+        }
+      ],
+      "stockCount": 133,
+      "parameters": [
+        {
+          "parameterName": "Sensitivity",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Frequency",
+          "parameterValue": "2.4GHz"
+        },
+        {
+          "parameterName": "Interface Type",
+          "parameterValue": "SPI"
+        },
+        {
+          "parameterName": "Antenna Type",
+          "parameterValue": "On-board PCB Antenna"
+        },
+        {
+          "parameterName": "Modulation System",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-30℃~+70℃"
+        },
+        {
+          "parameterName": "Output Power(Max)",
+          "parameterValue": "16dBm"
+        },
+        {
+          "parameterName": "Model",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Communication Distance",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Send  Current",
+          "parameterValue": "271mA"
+        },
+        {
+          "parameterName": "Receive  Current",
+          "parameterValue": "43mA"
+        },
+        {
+          "parameterName": "Voltage - Supply",
+          "parameterValue": "3V~4.8V"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Built-in LDO"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": null,
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": ""
+    },
+    {
+      "componentCode": "C42411119",
+      "componentModel": "AOTA-B201610S3R3-101-T",
+      "componentBrandEn": "Abracon LLC",
+      "componentSpecification": "0806",
+      "firstTypeName": "Inductors, Coils, Chokes",
+      "secondTypeName": "Power Inductors",
+      "libraryType": "expand",
+      "description": "115mΩ 2.1A 2.4A 3.3uH Consumer grade Molded inductor 0806 Molding Power Inductors ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8567843503118221312",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.2967
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.2348
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.2082
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2999,
+          "unitPrice": 0.1751
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.1604
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": -1,
+          "unitPrice": 0.1515
+        }
+      ],
+      "stockCount": 3045,
+      "parameters": [
+        {
+          "parameterName": "Inductance",
+          "parameterValue": "3.3uH"
+        },
+        {
+          "parameterName": "Current Rating",
+          "parameterValue": "2.1A"
+        },
+        {
+          "parameterName": "DC Resistance(DCR)",
+          "parameterValue": "115mΩ"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Molded inductor"
+        },
+        {
+          "parameterName": "Current - Saturation(Isat)",
+          "parameterValue": "2.4A"
+        },
+        {
+          "parameterName": "Application Grade",
+          "parameterValue": "Consumer grade"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2412101620_Abracon-LLC-AOTA-B201610S3R3-101-T_C42411119.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8567843503118221312"
+    },
+    {
+      "componentCode": "C39843328",
+      "componentModel": "RP2354B",
+      "componentBrandEn": "Raspberry Pi(树莓派)",
+      "componentSpecification": "QFN-80-EP(10x10)",
+      "firstTypeName": "Global Sourcing Parts",
+      "secondTypeName": "Global Sourcing Parts",
+      "libraryType": "expand",
+      "description": "-20℃~+85℃ 12bit 150MHz 2MB 32 Bit 48 520KB ARM Cortex-M33 Built-in+External External pin reset (NRST)、True random number generator (TRNG) OTP QFN-80-EP(10x10) Microcontrollers (MCU/MPU/SOC) ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8603050869688442880",
+      "solderJointCount": 81,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 9,
+          "unitPrice": 1.5179
+        },
+        {
+          "startQuantity": 10,
+          "endQuantity": 29,
+          "unitPrice": 1.4474
+        },
+        {
+          "startQuantity": 30,
+          "endQuantity": 99,
+          "unitPrice": 1.4031
+        },
+        {
+          "startQuantity": 100,
+          "endQuantity": 499,
+          "unitPrice": 1.3687
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 999,
+          "unitPrice": 1.3474
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": -1,
+          "unitPrice": 1.3392
+        }
+      ],
+      "stockCount": 8229,
+      "parameters": [
+        {
+          "parameterName": "CPU Core",
+          "parameterValue": "ARM Cortex-M33"
+        },
+        {
+          "parameterName": "ADC (Bit)",
+          "parameterValue": "12bit"
+        },
+        {
+          "parameterName": "Program Storage Size",
+          "parameterValue": "2MB"
+        },
+        {
+          "parameterName": "Program Memory Type",
+          "parameterValue": "OTP"
+        },
+        {
+          "parameterName": "Number of I/O",
+          "parameterValue": "48"
+        },
+        {
+          "parameterName": "CPU Maximum Speed",
+          "parameterValue": "150MHz"
+        },
+        {
+          "parameterName": "Core Size",
+          "parameterValue": "32 Bit"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-20℃~+85℃"
+        },
+        {
+          "parameterName": "Oscillator Type",
+          "parameterValue": "Built-in+External"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "External pin reset (NRST)"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "True random number generator (TRNG)"
+        },
+        {
+          "parameterName": "RAM Size",
+          "parameterValue": "520KB"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": null,
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8603050869688442880"
+    },
+    {
+      "componentCode": "C20625731",
+      "componentModel": "ABM8-272-T3",
+      "componentBrandEn": "Abracon LLC",
+      "componentSpecification": "SMD3225-4P",
+      "firstTypeName": "Crystals, Oscillators, Resonators",
+      "secondTypeName": "Crystals",
+      "libraryType": "expand",
+      "description": "-40℃~+85℃ 10pF 12MHz 50Ω SMD crystal oscillator ±30ppm ±30ppm SMD3225-4P Crystals ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8559470777180311552",
+      "solderJointCount": 4,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.3969
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.3267
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.2966
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2999,
+          "unitPrice": 0.259
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.2423
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": -1,
+          "unitPrice": 0.2323
+        }
+      ],
+      "stockCount": 10833,
+      "parameters": [
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+85℃"
+        },
+        {
+          "parameterName": "Load Capacitance",
+          "parameterValue": "10pF"
+        },
+        {
+          "parameterName": "Equivalent Series Resistance(ESR)",
+          "parameterValue": "50Ω"
+        },
+        {
+          "parameterName": "Frequency",
+          "parameterValue": "12MHz"
+        },
+        {
+          "parameterName": "Frequency Stability",
+          "parameterValue": "±30ppm"
+        },
+        {
+          "parameterName": "Normal temperature Frequency Tolerance",
+          "parameterValue": "±30ppm"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "SMD crystal oscillator"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "5A992C",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121909_Abracon-LLC-ABM8-272-T3_C20625731.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8559470777180311552"
+    },
+    {
+      "componentCode": "C2909343",
+      "componentModel": "FRC0402F27R0TS",
+      "componentBrandEn": "FOJAN",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "expand",
+      "description": "-55℃~+155℃ 27Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8763494258735636481",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0009
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0007
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0006
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0005
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0005
+        }
+      ],
+      "stockCount": 213947,
+      "parameters": [
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "27Ω"
+        },
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2308241009_FOJAN-FRC0402F27R0TS_C2909343.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8763494258735636481"
+    },
+    {
+      "componentCode": "C964122",
+      "componentModel": "WIP252012P-2R2ML",
+      "componentBrandEn": "INPAQ",
+      "componentSpecification": "1008",
+      "firstTypeName": "Inductors, Coils, Chokes",
+      "secondTypeName": "Power Inductors",
+      "libraryType": "expand",
+      "description": "2.06A 2.2uH 2.73A 85mΩ ±20% 1008 Power Inductors ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8589041997072519168",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 199,
+          "unitPrice": 0.0276
+        },
+        {
+          "startQuantity": 200,
+          "endQuantity": 599,
+          "unitPrice": 0.0222
+        },
+        {
+          "startQuantity": 600,
+          "endQuantity": 2999,
+          "unitPrice": 0.0191
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 8999,
+          "unitPrice": 0.0145
+        },
+        {
+          "startQuantity": 9000,
+          "endQuantity": 20999,
+          "unitPrice": 0.0129
+        },
+        {
+          "startQuantity": 21000,
+          "endQuantity": -1,
+          "unitPrice": 0.012
+        }
+      ],
+      "stockCount": 66331,
+      "parameters": [
+        {
+          "parameterName": "DC Resistance(DCR)",
+          "parameterValue": "85mΩ"
+        },
+        {
+          "parameterName": "Current Rating",
+          "parameterValue": "2.06A"
+        },
+        {
+          "parameterName": "Inductance",
+          "parameterValue": "2.2uH"
+        },
+        {
+          "parameterName": "Current - Saturation(Isat)",
+          "parameterValue": "2.73A"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±20%"
+        },
+        {
+          "parameterName": "Application Grade",
+          "parameterValue": "Consumer grade"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_INPAQ-WIP252012P-2R2ML_C964122.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8589041997072519168"
+    },
+    {
+      "componentCode": "C3040877",
+      "componentModel": "APS6404L-3SQR-ZR",
+      "componentBrandEn": "AP Memory",
+      "componentSpecification": "USON-8L",
+      "firstTypeName": "Memory",
+      "secondTypeName": "DRAM",
+      "libraryType": "expand",
+      "description": "USON-8L PSRAM ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8778625090133688320",
+      "solderJointCount": 8,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 9,
+          "unitPrice": 4.8698
+        },
+        {
+          "startQuantity": 10,
+          "endQuantity": 29,
+          "unitPrice": 4.1683
+        },
+        {
+          "startQuantity": 30,
+          "endQuantity": 99,
+          "unitPrice": 3.7503
+        },
+        {
+          "startQuantity": 100,
+          "endQuantity": 499,
+          "unitPrice": 3.3291
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 999,
+          "unitPrice": 3.134
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": -1,
+          "unitPrice": 3.0455
+        }
+      ],
+      "stockCount": 1137,
+      "parameters": null,
+      "assemblyComponentFlag": false,
+      "eccnCode": "3A991b2a",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411220136_AP-Memory-APS6404L-3SQR-ZR_C3040877.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8778625090133688320"
+    },
+    {
+      "componentCode": "C2678152",
+      "componentModel": "ICE40UP5K-SG48I",
+      "componentBrandEn": "Lattice",
+      "componentSpecification": "QFN-48-EP(7x7)",
+      "firstTypeName": "Embedded Processors & Controllers",
+      "secondTypeName": "Programmable Logic Device (CPLDs/FPGAs)",
+      "libraryType": "expand",
+      "description": "-40℃~+100℃ 1.14V~1.26V 1171456bit 39 5280 660 iCE40 UltraPlus QFN-48-EP(7x7) Programmable Logic Device (CPLDs/FPGAs) ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8589041697455661056",
+      "solderJointCount": 49,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 9,
+          "unitPrice": 12.6768
+        },
+        {
+          "startQuantity": 10,
+          "endQuantity": 29,
+          "unitPrice": 11.0853
+        },
+        {
+          "startQuantity": 30,
+          "endQuantity": 99,
+          "unitPrice": 10.2264
+        },
+        {
+          "startQuantity": 100,
+          "endQuantity": 101,
+          "unitPrice": 9.5068
+        },
+        {
+          "startQuantity": 102,
+          "endQuantity": 103,
+          "unitPrice": 9.5068
+        },
+        {
+          "startQuantity": 104,
+          "endQuantity": -1,
+          "unitPrice": 9.5068
+        }
+      ],
+      "stockCount": 33,
+      "parameters": [
+        {
+          "parameterName": "Programmable Type",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+100℃"
+        },
+        {
+          "parameterName": "Number of Logic Elements/Blocks",
+          "parameterValue": "5280"
+        },
+        {
+          "parameterName": "Number of LAB/CLBs",
+          "parameterValue": "660"
+        },
+        {
+          "parameterName": "Total RAM capacity",
+          "parameterValue": "1171456bit"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Voltage - Supply",
+          "parameterValue": "1.14V~1.26V"
+        },
+        {
+          "parameterName": "Series",
+          "parameterValue": "iCE40 UltraPlus"
+        },
+        {
+          "parameterName": "Number of I/O",
+          "parameterValue": "39"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404021105_Lattice-ICE40UP5K-SG48I_C2678152.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8589041697455661056"
+    },
+    {
+      "componentCode": "C326786",
+      "componentModel": "YC124-FR-07100KL",
+      "componentBrandEn": "YAGEO",
+      "componentSpecification": "0402x4",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Resistor Networks, Arrays",
+      "libraryType": "expand",
+      "description": "100kΩ 4 62.5mW 8 ±1% ±200ppm/℃ 0402x4 Resistor Networks, Arrays ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8755458740176855040",
+      "solderJointCount": 8,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0075
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0059
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.005
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0045
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 99999,
+          "unitPrice": 0.004
+        },
+        {
+          "startQuantity": 100000,
+          "endQuantity": -1,
+          "unitPrice": 0.0038
+        }
+      ],
+      "stockCount": 3571,
+      "parameters": [
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "100kΩ"
+        },
+        {
+          "parameterName": "Number of Resistors",
+          "parameterValue": "4"
+        },
+        {
+          "parameterName": "Number of Pins",
+          "parameterValue": "8"
+        },
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±200ppm/℃"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1811141451_YAGEO-YC124-FR-07100KL_C326786.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8755458740176855040"
+    },
+    {
+      "componentCode": "C160403",
+      "componentModel": "SM03B-SRSS-TB(LF)(SN)",
+      "componentBrandEn": "JST",
+      "componentSpecification": "SMD,P=1mm,卧贴",
+      "firstTypeName": "Connectors",
+      "secondTypeName": "Wire To Board Connector",
+      "libraryType": "expand",
+      "description": "-25℃~+85℃ 1 1A 1mm 1x3P 2.9mm 3 3P 4.32mm 50V 5mm Auxiliary Solder Pin Copper alloy PA SH Surface Mount, Right Angle Tin UL94V-0 White SMD,P=1mm,卧贴 Wire To Board Connector ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588909270696415232",
+      "solderJointCount": 5,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.1905
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.1535
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.1354
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2999,
+          "unitPrice": 0.1194
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.115
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": -1,
+          "unitPrice": 0.1123
+        }
+      ],
+      "stockCount": 18491,
+      "parameters": [
+        {
+          "parameterName": "Row Spacing",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Number of Rows",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Contact Material",
+          "parameterValue": "Copper Alloy"
+        },
+        {
+          "parameterName": "Contact Plating",
+          "parameterValue": "Tin"
+        },
+        {
+          "parameterName": "Pitch",
+          "parameterValue": "1mm"
+        },
+        {
+          "parameterName": "Pins Structure",
+          "parameterValue": "1x3P"
+        },
+        {
+          "parameterName": "Number of PINs Per Row",
+          "parameterValue": "3"
+        },
+        {
+          "parameterName": "Reference Series",
+          "parameterValue": "SH"
+        },
+        {
+          "parameterName": "Current Rating",
+          "parameterValue": "1A"
+        },
+        {
+          "parameterName": "Mounting Type",
+          "parameterValue": "Surface Mount, Right Angle"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-25℃~+85℃"
+        },
+        {
+          "parameterName": "Number of Pins",
+          "parameterValue": "3P"
+        },
+        {
+          "parameterName": "Color",
+          "parameterValue": "White"
+        },
+        {
+          "parameterName": "Voltage Rating",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Plastic Material",
+          "parameterValue": "PA"
+        },
+        {
+          "parameterName": "Flame Retardant Rating",
+          "parameterValue": "UL94V-0"
+        },
+        {
+          "parameterName": "Y-Width of Bottom Edge on Board",
+          "parameterValue": "4.32mm"
+        },
+        {
+          "parameterName": "Z-Height of the Board",
+          "parameterValue": "2.9mm"
+        },
+        {
+          "parameterName": "X-Length of Bottom Edge on Board (Spacing Line)",
+          "parameterValue": "5mm"
+        },
+        {
+          "parameterName": "Supplementary Features",
+          "parameterValue": "Auxiliary Solder Pin"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_JST-SM03B-SRSS-TB-LF-SN_C160403.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8588909270696415232"
+    },
+    {
+      "componentCode": "C236672",
+      "componentModel": "ME6211C12M5G-N",
+      "componentBrandEn": "MICRONE(Nanjing Micro One Elec)",
+      "componentSpecification": "SOT-23-5",
+      "firstTypeName": "Power Management (PMIC)",
+      "secondTypeName": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+      "libraryType": "expand",
+      "description": "-40℃~+150℃ 1 1.2V 280mV@(100mA)、500mV@(200mA) 300mA 30uA 50uVrms 6V 70dB@(1kHz) Fixed Over Current Protection、Enable Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588902202727673856",
+      "solderJointCount": 5,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 99,
+          "unitPrice": 0.0625
+        },
+        {
+          "startQuantity": 100,
+          "endQuantity": 299,
+          "unitPrice": 0.0494
+        },
+        {
+          "startQuantity": 300,
+          "endQuantity": 2999,
+          "unitPrice": 0.0428
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.0377
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": 8999,
+          "unitPrice": 0.0338
+        },
+        {
+          "startQuantity": 9000,
+          "endQuantity": -1,
+          "unitPrice": 0.0318
+        }
+      ],
+      "stockCount": 27494,
+      "parameters": [
+        {
+          "parameterName": "Output Type",
+          "parameterValue": "Fixed"
+        },
+        {
+          "parameterName": "Number of Outputs",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Output Current",
+          "parameterValue": "300mA"
+        },
+        {
+          "parameterName": "Power Supply Rejection Ratio (PSRR)",
+          "parameterValue": "70dB@(1kHz)"
+        },
+        {
+          "parameterName": "Voltage Dropout",
+          "parameterValue": "280mV@(100mA)"
+        },
+        {
+          "parameterName": "Voltage Dropout",
+          "parameterValue": "500mV@(200mA)"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Over Current Protection"
+        },
+        {
+          "parameterName": "Output Voltage",
+          "parameterValue": "1.2V"
+        },
+        {
+          "parameterName": "Noise",
+          "parameterValue": "50uVrms"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+150℃"
+        },
+        {
+          "parameterName": "standby current",
+          "parameterValue": "30uA"
+        },
+        {
+          "parameterName": "Voltage - Supply",
+          "parameterValue": "6V"
+        },
+        {
+          "parameterName": "Output Configuration",
+          "parameterValue": "Positive"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Short Circuit Protection"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Enable control"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_MICRONE-Nanjing-Micro-One-Elec-ME6211C12M5G-N_C236672.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8588902202727673856"
+    },
+    {
+      "componentCode": "C2149796",
+      "componentModel": "TPS22919DCKR",
+      "componentBrandEn": "Texas Instruments",
+      "componentSpecification": "SC-70-6",
+      "firstTypeName": "Power Management (PMIC)",
+      "secondTypeName": "Power Distribution Switches",
+      "libraryType": "expand",
+      "description": "-40℃~+125℃ 1 1.5A 1.6V~5.5V 89mΩ Active High Load Switch Output discharge function、Soft-start、Overcurrent Protection、Over temperature protection、Short-Circuit  Protection SC-70-6 Power Distribution Switches ROHS",
+      "datasheetUrl": "https://www.ti.com/cn/lit/ds/symlink/tps22919.pdf",
+      "solderJointCount": 6,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.1271
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.1004
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.0871
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2999,
+          "unitPrice": 0.0746
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.0666
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": -1,
+          "unitPrice": 0.0627
+        }
+      ],
+      "stockCount": 41904,
+      "parameters": [
+        {
+          "parameterName": "Operating Temperature\t-",
+          "parameterValue": "-40℃~+125℃"
+        },
+        {
+          "parameterName": "Number of Channels",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Maximum Continuous Current",
+          "parameterValue": "1.5A"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Load Switch"
+        },
+        {
+          "parameterName": "Control Input Logic",
+          "parameterValue": "Active High"
+        },
+        {
+          "parameterName": "RDS(on)",
+          "parameterValue": "89mΩ"
+        },
+        {
+          "parameterName": "Voltage - Supply",
+          "parameterValue": "1.6V~5.5V"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Output discharge function"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Soft-start"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Overcurrent Protection"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Over temperature protection"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Short-Circuit  Protection"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2303011900_Texas-Instruments-TPS22919DCKR_C2149796.pdf",
+      "dataManualOfficialLink": "https://www.ti.com/cn/lit/ds/symlink/tps22919.pdf",
+      "dataManualFileAccessId": "8588894018989641728"
+    },
+    {
+      "componentCode": "C160404",
+      "componentModel": "SM04B-SRSS-TB(LF)(SN)",
+      "componentBrandEn": "JST",
+      "componentSpecification": "SMD,P=1mm,卧贴",
+      "firstTypeName": "Connectors",
+      "secondTypeName": "Wire To Board Connector",
+      "libraryType": "expand",
+      "description": "-25℃~+85℃ 1 1A 1mm 1x4P 2.9mm 4 4.32mm 4P 50V 6mm Auxiliary Solder Pin Copper alloy PA SH Surface Mount, Right Angle Tin UL94V-0 White SMD,P=1mm,卧贴 Wire To Board Connector ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588893837427150848",
+      "solderJointCount": 6,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.2151
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.174
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.154
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2999,
+          "unitPrice": 0.1361
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.1276
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": -1,
+          "unitPrice": 0.1246
+        }
+      ],
+      "stockCount": 33351,
+      "parameters": [
+        {
+          "parameterName": "Row Spacing",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Number of Rows",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Contact Material",
+          "parameterValue": "Copper Alloy"
+        },
+        {
+          "parameterName": "Contact Plating",
+          "parameterValue": "Tin"
+        },
+        {
+          "parameterName": "Number of PINs Per Row",
+          "parameterValue": "4"
+        },
+        {
+          "parameterName": "Pitch",
+          "parameterValue": "1mm"
+        },
+        {
+          "parameterName": "Pins Structure",
+          "parameterValue": "1x4P"
+        },
+        {
+          "parameterName": "Reference Series",
+          "parameterValue": "SH"
+        },
+        {
+          "parameterName": "Current Rating",
+          "parameterValue": "1A"
+        },
+        {
+          "parameterName": "Mounting Type",
+          "parameterValue": "Surface Mount, Right Angle"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-25℃~+85℃"
+        },
+        {
+          "parameterName": "Number of Pins",
+          "parameterValue": "4P"
+        },
+        {
+          "parameterName": "Color",
+          "parameterValue": "White"
+        },
+        {
+          "parameterName": "Voltage Rating",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Plastic Material",
+          "parameterValue": "PA"
+        },
+        {
+          "parameterName": "Flame Retardant Rating",
+          "parameterValue": "UL94V-0"
+        },
+        {
+          "parameterName": "Y-Width of Bottom Edge on Board",
+          "parameterValue": "4.32mm"
+        },
+        {
+          "parameterName": "Z-Height of the Board",
+          "parameterValue": "2.9mm"
+        },
+        {
+          "parameterName": "X-Length of Bottom Edge on Board (Spacing Line)",
+          "parameterValue": "6mm"
+        },
+        {
+          "parameterName": "Supplementary Features",
+          "parameterValue": "Auxiliary Solder Pin"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_JST-SM04B-SRSS-TB-LF-SN_C160404.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8588893837427150848"
+    },
+    {
+      "componentCode": "C266609",
+      "componentModel": "TF-102-15",
+      "componentBrandEn": "XUNPU",
+      "componentSpecification": "SMD",
+      "firstTypeName": "Connectors",
+      "secondTypeName": "SD Card / Memory Card Connector",
+      "libraryType": "expand",
+      "description": "-25℃~+85℃ 1.6mm Connector and Ejector Hinged Lid MicroSD Card (TF Card) SMD SD Card / Memory Card Connector ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588893731684012032",
+      "solderJointCount": 12,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.1515
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.1236
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 1499,
+          "unitPrice": 0.1097
+        },
+        {
+          "startQuantity": 1500,
+          "endQuantity": 2999,
+          "unitPrice": 0.0907
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 4499,
+          "unitPrice": 0.0823
+        },
+        {
+          "startQuantity": 4500,
+          "endQuantity": -1,
+          "unitPrice": 0.0782
+        }
+      ],
+      "stockCount": 11660,
+      "parameters": [
+        {
+          "parameterName": "Card Type",
+          "parameterValue": "MicroSD Card (TF Card)"
+        },
+        {
+          "parameterName": "Connector Type",
+          "parameterValue": "Connector and Ejector"
+        },
+        {
+          "parameterName": "Card Connection Mode",
+          "parameterValue": "Flip-Top"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-25℃~+85℃"
+        },
+        {
+          "parameterName": "Height Above Board",
+          "parameterValue": "1.6mm"
+        },
+        {
+          "parameterName": "Supplementary Features",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Additional Card Detection Pins",
+          "parameterValue": "No"
+        },
+        {
+          "parameterName": "Length",
+          "parameterValue": "13.4mm"
+        },
+        {
+          "parameterName": "Width",
+          "parameterValue": "13.56mm"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "-",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2109061830_XUNPU-TF-102-15_C266609.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8588893731684012032"
+    },
+    {
+      "componentCode": "C165948",
+      "componentModel": "TYPE-C-31-M-12",
+      "componentBrandEn": "Korean Hroparts Elec",
+      "componentSpecification": "SMD",
+      "firstTypeName": "Connectors",
+      "secondTypeName": "USB Connectors",
+      "libraryType": "expand",
+      "description": "-30℃~+80℃ 1 10,000 cycles 16P 20V 5A 7.35mm Female Surface Mount, Right Angle Type-C SMD USB Connectors ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8550723676069908480",
+      "solderJointCount": 16,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.1872
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.1479
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 999,
+          "unitPrice": 0.1286
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 1999,
+          "unitPrice": 0.1043
+        },
+        {
+          "startQuantity": 2000,
+          "endQuantity": 4999,
+          "unitPrice": 0.0995
+        },
+        {
+          "startQuantity": 5000,
+          "endQuantity": -1,
+          "unitPrice": 0.0968
+        }
+      ],
+      "stockCount": 371117,
+      "parameters": [
+        {
+          "parameterName": "Number of Ports",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Connector Type",
+          "parameterValue": "Type-C"
+        },
+        {
+          "parameterName": "Protocol Standard",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Mounting Type",
+          "parameterValue": "Surface Mount, Right Angle"
+        },
+        {
+          "parameterName": "Current Rating-Power",
+          "parameterValue": "5A"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-30℃~+80℃"
+        },
+        {
+          "parameterName": "Gender",
+          "parameterValue": "Female"
+        },
+        {
+          "parameterName": "Number of Contacts",
+          "parameterValue": "16P"
+        },
+        {
+          "parameterName": "Length",
+          "parameterValue": "7.35mm"
+        },
+        {
+          "parameterName": "Voltage Rating",
+          "parameterValue": "20V"
+        },
+        {
+          "parameterName": "Connect-Disconnect Life",
+          "parameterValue": "10,000 cycles"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205251630_Korean-Hroparts-Elec-TYPE-C-31-M-12_C165948.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8550723676069908480"
+    },
+    {
+      "componentCode": "C720477",
+      "componentModel": "TS-1088-AR02016",
+      "componentBrandEn": "XUNPU",
+      "componentSpecification": "SMD,4x3mm",
+      "firstTypeName": "Switches",
+      "secondTypeName": "Tactile Switches",
+      "libraryType": "base",
+      "description": "-30℃~+80℃ 1.6N 100,000 cycles 12V 2mm 3.9mm 3mm 50mA Black Round Button SMD(SMT) Tab SPST Surface Mount,Vertical Without Bracket SMD,4x3mm Tactile Switches ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8588886944068096000",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 99,
+          "unitPrice": 0.0505
+        },
+        {
+          "startQuantity": 100,
+          "endQuantity": 299,
+          "unitPrice": 0.0404
+        },
+        {
+          "startQuantity": 300,
+          "endQuantity": 999,
+          "unitPrice": 0.0351
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 3999,
+          "unitPrice": 0.0309
+        },
+        {
+          "startQuantity": 4000,
+          "endQuantity": 7999,
+          "unitPrice": 0.0286
+        },
+        {
+          "startQuantity": 8000,
+          "endQuantity": -1,
+          "unitPrice": 0.0276
+        }
+      ],
+      "stockCount": 616418,
+      "parameters": [
+        {
+          "parameterName": "Contact Current",
+          "parameterValue": "50mA"
+        },
+        {
+          "parameterName": "Voltage Rating",
+          "parameterValue": "12V"
+        },
+        {
+          "parameterName": "Circuit",
+          "parameterValue": "SPST"
+        },
+        {
+          "parameterName": "Actuator Style",
+          "parameterValue": "Round Button"
+        },
+        {
+          "parameterName": "With Lamp",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Width",
+          "parameterValue": "3mm"
+        },
+        {
+          "parameterName": "Switch Height",
+          "parameterValue": "2mm"
+        },
+        {
+          "parameterName": "Length",
+          "parameterValue": "3.9mm"
+        },
+        {
+          "parameterName": "IP Rating",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Actuator/Cap Color",
+          "parameterValue": "Black"
+        },
+        {
+          "parameterName": "Termination Style",
+          "parameterValue": "SMD(SMT) Tab"
+        },
+        {
+          "parameterName": "Mounting Type",
+          "parameterValue": "Surface Mount,Vertical"
+        },
+        {
+          "parameterName": "Operating Force",
+          "parameterValue": "1.6N"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-30℃~+80℃"
+        },
+        {
+          "parameterName": "Life",
+          "parameterValue": "100,000 cycles"
+        },
+        {
+          "parameterName": "with Bracket",
+          "parameterValue": "Without Bracket"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XUNPU-TS-1088-AR02016_C720477.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8588886944068096000"
+    },
+    {
+      "componentCode": "C307331",
+      "componentModel": "CL05B104KB54PNC",
+      "componentBrandEn": "Samsung Electro-Mechanics",
+      "componentSpecification": "0402",
+      "firstTypeName": "Capacitors",
+      "secondTypeName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+      "libraryType": "base",
+      "description": "100nF 50V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8554627388281098240",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0076
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0057
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0048
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0041
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 99999,
+          "unitPrice": 0.0039
+        },
+        {
+          "startQuantity": 100000,
+          "endQuantity": -1,
+          "unitPrice": 0.0037
+        }
+      ],
+      "stockCount": 18652097,
+      "parameters": [
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "X7R"
+        },
+        {
+          "parameterName": "Capacitance",
+          "parameterValue": "100nF"
+        },
+        {
+          "parameterName": "Voltage Rating",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±10%"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05B104KB54PNC_C307331.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8554627388281098240"
+    },
+    {
+      "componentCode": "C141836",
+      "componentModel": "TLV62569DBVR",
+      "componentBrandEn": "Texas Instruments",
+      "componentSpecification": "SOT-23-5",
+      "firstTypeName": "Power Management (PMIC)",
+      "secondTypeName": "DC-DC Converters",
+      "libraryType": "expand",
+      "description": "-40℃~+125℃@(TJ) 1 1.5MHz 2.5V~5.5V 2A 600mV~5.5V Adjustable Buck Buck Built-in Yes SOT-23-5 DC-DC Converters ROHS",
+      "datasheetUrl": "https://www.ti.com/cn/lit/gpn/tlv62569",
+      "solderJointCount": 5,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.0653
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.051
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.0436
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2999,
+          "unitPrice": 0.0376
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.0358
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": -1,
+          "unitPrice": 0.0345
+        }
+      ],
+      "stockCount": 396314,
+      "parameters": [
+        {
+          "parameterName": "Function",
+          "parameterValue": "Step-down type"
+        },
+        {
+          "parameterName": "Number of Outputs",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Synchronous Rectifier",
+          "parameterValue": "Yes"
+        },
+        {
+          "parameterName": "Output Current",
+          "parameterValue": "2A"
+        },
+        {
+          "parameterName": "Topology",
+          "parameterValue": "Buck"
+        },
+        {
+          "parameterName": "Voltage - Supply",
+          "parameterValue": "2.5V~5.5V"
+        },
+        {
+          "parameterName": "Output Voltage",
+          "parameterValue": "600mV~5.5V"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+125℃@(TJ)"
+        },
+        {
+          "parameterName": "Output Type",
+          "parameterValue": "Adjustable"
+        },
+        {
+          "parameterName": "Quiescent Current",
+          "parameterValue": "35uA"
+        },
+        {
+          "parameterName": "Switch tube (built-in/external)",
+          "parameterValue": "Built-in"
+        },
+        {
+          "parameterName": "Frequency - Switching",
+          "parameterValue": "1.5MHz"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Overcurrent Protection"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Light load efficient mode"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Operating status indication"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809251629_Texas-Instruments-TLV62569DBVR_C141836.pdf",
+      "dataManualOfficialLink": "https://www.ti.com/cn/lit/gpn/tlv62569",
+      "dataManualFileAccessId": "8586199534603419648"
+    },
+    {
+      "componentCode": "C155645",
+      "componentModel": "STM809MWX6F",
+      "componentBrandEn": "STMicroelectronics",
+      "componentSpecification": "SOT-23",
+      "firstTypeName": "Power Management (PMIC)",
+      "secondTypeName": "Supervisor And Reset ICs",
+      "libraryType": "expand",
+      "description": "-40℃~+85℃@(Ta) 1 140ms 1V~5.5V 4.38V Active Low No No Push-pull Voltage Monitor SOT-23 Supervisor and Reset ICs ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8586189364167135232",
+      "solderJointCount": 3,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.2846
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.2259
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.2008
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2999,
+          "unitPrice": 0.1695
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.1554
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": -1,
+          "unitPrice": 0.1471
+        }
+      ],
+      "stockCount": 405,
+      "parameters": [
+        {
+          "parameterName": "Threshold Voltage",
+          "parameterValue": "4.38V"
+        },
+        {
+          "parameterName": "Reset Timeout",
+          "parameterValue": "140ms"
+        },
+        {
+          "parameterName": "Number of Voltages Monitored",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Output Type",
+          "parameterValue": "Push-pull"
+        },
+        {
+          "parameterName": "Reset Active Level",
+          "parameterValue": "Active Low"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+85℃@(TA)"
+        },
+        {
+          "parameterName": "Voltage - Supply",
+          "parameterValue": "1V~5.5V"
+        },
+        {
+          "parameterName": "ChipType",
+          "parameterValue": "Voltage monitor"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_STMicroelectronics-STM809MWX6F_C155645.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8586189364167135232"
+    },
+    {
+      "componentCode": "C98190",
+      "componentModel": "CL21A226MOQNNNE",
+      "componentBrandEn": "Samsung Electro-Mechanics",
+      "componentSpecification": "0805",
+      "firstTypeName": "Capacitors",
+      "secondTypeName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+      "libraryType": "expand",
+      "description": "16V 22uF X5R ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8586178944755748864",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 99,
+          "unitPrice": 0.0445
+        },
+        {
+          "startQuantity": 100,
+          "endQuantity": 299,
+          "unitPrice": 0.0359
+        },
+        {
+          "startQuantity": 300,
+          "endQuantity": 1999,
+          "unitPrice": 0.0317
+        },
+        {
+          "startQuantity": 2000,
+          "endQuantity": 3999,
+          "unitPrice": 0.0281
+        },
+        {
+          "startQuantity": 4000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0268
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": -1,
+          "unitPrice": 0.0259
+        }
+      ],
+      "stockCount": 780401,
+      "parameters": [
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "X5R"
+        },
+        {
+          "parameterName": "Capacitance",
+          "parameterValue": "22uF"
+        },
+        {
+          "parameterName": "Voltage Rating",
+          "parameterValue": "16V"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±20%"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21A226MOQNNNE_C98190.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8586178944755748864"
+    },
+    {
+      "componentCode": "C48442",
+      "componentModel": "4D02WGJ0101TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402x4",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Resistor Networks, Arrays",
+      "libraryType": "expand",
+      "description": "100Ω 4 62.5mW 8 ±200ppm/℃ ±5% 0402x4 Resistor Networks, Arrays ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8586178581613449216",
+      "solderJointCount": 8,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0053
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0043
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0038
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0031
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 99999,
+          "unitPrice": 0.0028
+        },
+        {
+          "startQuantity": 100000,
+          "endQuantity": -1,
+          "unitPrice": 0.0027
+        }
+      ],
+      "stockCount": 194253,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "100Ω"
+        },
+        {
+          "parameterName": "Number of Resistors",
+          "parameterValue": "4"
+        },
+        {
+          "parameterName": "Number of Pins",
+          "parameterValue": "8"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±200ppm/℃"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±5%"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_UNI-ROYAL-Uniroyal-Elec-4D02WGJ0101TCE_C48442.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8586178581613449216"
+    },
+    {
+      "componentCode": "C27643",
+      "componentModel": "SN74LVC8T245PWR",
+      "componentBrandEn": "Texas Instruments",
+      "componentSpecification": "TSSOP-24",
+      "firstTypeName": "Logic",
+      "secondTypeName": "Translators, Level Shifters",
+      "libraryType": "expand",
+      "description": "-40℃~+85℃ 1 1.65V~5.5V 1.65V~5.5V 8 Bidirectional CMOS CMOS Tri-State TSSOP-24 Translators, Level Shifters ROHS",
+      "datasheetUrl": "https://www.ti.com/cn/lit/gpn/sn74lvc8t245",
+      "solderJointCount": 24,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.3327
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.2543
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.2159
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 1999,
+          "unitPrice": 0.1818
+        },
+        {
+          "startQuantity": 2000,
+          "endQuantity": 3999,
+          "unitPrice": 0.1724
+        },
+        {
+          "startQuantity": 4000,
+          "endQuantity": -1,
+          "unitPrice": 0.1668
+        }
+      ],
+      "stockCount": 57365,
+      "parameters": [
+        {
+          "parameterName": "Data Rate",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+85℃"
+        },
+        {
+          "parameterName": "Channel Type",
+          "parameterValue": "Bidirectional"
+        },
+        {
+          "parameterName": "Number of Circuits",
+          "parameterValue": "8"
+        },
+        {
+          "parameterName": "Input Signal",
+          "parameterValue": "CMOS"
+        },
+        {
+          "parameterName": "Output Signal",
+          "parameterValue": "CMOS"
+        },
+        {
+          "parameterName": "Output Type",
+          "parameterValue": "Tri-State"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Power-off protection"
+        },
+        {
+          "parameterName": "Voltage - Supply(VCCB)",
+          "parameterValue": "1.65V~5.5V"
+        },
+        {
+          "parameterName": "Voltage - Supply(VCCA)",
+          "parameterValue": "1.65V~5.5V"
+        },
+        {
+          "parameterName": "Number of Elements",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Output enable high-impedance"
+        },
+        {
+          "parameterName": "Current - Output Low(IOL)",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Current - Output High(IOH)",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Translator Type",
+          "parameterValue": "Level translator"
+        },
+        {
+          "parameterName": "Interface",
+          "parameterValue": "-"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810312312_Texas-Instruments-SN74LVC8T245PWR_C27643.pdf",
+      "dataManualOfficialLink": "https://www.ti.com/cn/lit/gpn/sn74lvc8t245",
+      "dataManualFileAccessId": "8586176014711578624"
+    },
+    {
+      "componentCode": "C7519",
+      "componentModel": "USBLC6-2SC6",
+      "componentBrandEn": "STMicroelectronics",
+      "componentSpecification": "SOT-23-6L",
+      "firstTypeName": "Circuit Protection",
+      "secondTypeName": "ESD And Surge Protection (TVS/ESD)",
+      "libraryType": "expand",
+      "description": "-40℃~+125℃ 150nA 17V 2 3.5pF 5.25V 5A 6V ESD IEC 61000-4-2 Unidirectional SOT-23-6L ESD and Surge Protection (TVS/ESD) ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579714554416455680",
+      "solderJointCount": 6,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.1523
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.1153
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.0972
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2999,
+          "unitPrice": 0.0812
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.0768
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": -1,
+          "unitPrice": 0.0741
+        }
+      ],
+      "stockCount": 13275,
+      "parameters": [
+        {
+          "parameterName": "Reverse Stand-Off Voltage (Vrwm)",
+          "parameterValue": "5.25V"
+        },
+        {
+          "parameterName": "Clamping Voltage",
+          "parameterValue": "17V"
+        },
+        {
+          "parameterName": "Voltage - Breakdown",
+          "parameterValue": "6V"
+        },
+        {
+          "parameterName": "Peak Pulse Current (Ipp)",
+          "parameterValue": "5A"
+        },
+        {
+          "parameterName": "Polarity",
+          "parameterValue": "Unidirectional"
+        },
+        {
+          "parameterName": "Number of Channels",
+          "parameterValue": "2"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "ESD"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+125℃"
+        },
+        {
+          "parameterName": "level of protection",
+          "parameterValue": "IEC 61000-4-2"
+        },
+        {
+          "parameterName": "Junction Capacitance",
+          "parameterValue": "3.5pF"
+        },
+        {
+          "parameterName": "Reverse Leakage Current (Ir)",
+          "parameterValue": "150nA"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121836_STMicroelectronics-USBLC6-2SC6_C7519.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579714554416455680"
+    },
+    {
+      "componentCode": "C6082",
+      "componentModel": "74LVC245APW,118",
+      "componentBrandEn": "Nexperia",
+      "componentSpecification": "TSSOP-20",
+      "firstTypeName": "Logic",
+      "secondTypeName": "Buffers, Drivers, Receivers, Transceivers",
+      "libraryType": "expand",
+      "description": "-40℃~+125℃ 1 1.2V~3.6V 2.9ns@3.3V,50pF 24mA 24mA 40uA 74LVC 8 Bidirectional Power-off isolation、Output enable、Level shifting Schmitt trigger Tri-State TSSOP-20 Buffers, Drivers, Receivers, Transceivers ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579712080238743552",
+      "solderJointCount": 20,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.1869
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.1433
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.1222
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2499,
+          "unitPrice": 0.1031
+        },
+        {
+          "startQuantity": 2500,
+          "endQuantity": 4999,
+          "unitPrice": 0.0941
+        },
+        {
+          "startQuantity": 5000,
+          "endQuantity": -1,
+          "unitPrice": 0.091
+        }
+      ],
+      "stockCount": 169253,
+      "parameters": [
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+125℃"
+        },
+        {
+          "parameterName": "output type",
+          "parameterValue": "Tri-State"
+        },
+        {
+          "parameterName": "Current - Output Low(IOL)",
+          "parameterValue": "24mA"
+        },
+        {
+          "parameterName": "Current - Output High(IOH)",
+          "parameterValue": "24mA"
+        },
+        {
+          "parameterName": "Input type",
+          "parameterValue": "Schmitt trigger"
+        },
+        {
+          "parameterName": "Voltage - Supply",
+          "parameterValue": "1.2V~3.6V"
+        },
+        {
+          "parameterName": "Logic Family",
+          "parameterValue": "74LVC"
+        },
+        {
+          "parameterName": "Number of Bits per Element",
+          "parameterValue": "8"
+        },
+        {
+          "parameterName": "Channel Type",
+          "parameterValue": "Bidirectional"
+        },
+        {
+          "parameterName": "Number of Elements",
+          "parameterValue": "1"
+        },
+        {
+          "parameterName": "Quiescent Current",
+          "parameterValue": "40uA"
+        },
+        {
+          "parameterName": "Propagation Delay",
+          "parameterValue": "2.9ns@3.3V,50pF"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Power-off isolation"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Output enable"
+        },
+        {
+          "parameterName": "Features",
+          "parameterValue": "Level shifting"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407241045_Nexperia-74LVC245APW-118_C6082.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579712080238743552"
+    },
+    {
+      "componentCode": "C2286",
+      "componentModel": "KT-0603R",
+      "componentBrandEn": "Hubei KENTO Elec",
+      "componentSpecification": "0603",
+      "firstTypeName": "Optoelectronics",
+      "secondTypeName": "LED Indication - Discrete",
+      "libraryType": "base",
+      "description": "-40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8763907065070653440",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0077
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 3999,
+          "unitPrice": 0.0059
+        },
+        {
+          "startQuantity": 4000,
+          "endQuantity": 7999,
+          "unitPrice": 0.0046
+        },
+        {
+          "startQuantity": 8000,
+          "endQuantity": 47999,
+          "unitPrice": 0.004
+        },
+        {
+          "startQuantity": 48000,
+          "endQuantity": 99999,
+          "unitPrice": 0.0038
+        },
+        {
+          "startQuantity": 100000,
+          "endQuantity": -1,
+          "unitPrice": 0.0036
+        }
+      ],
+      "stockCount": 8046431,
+      "parameters": [
+        {
+          "parameterName": "Color Temperature",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Illumination Color",
+          "parameterValue": "Red"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-40℃~+85℃"
+        },
+        {
+          "parameterName": "Wavelength - Dominant",
+          "parameterValue": "615nm~630nm"
+        },
+        {
+          "parameterName": "Test Current",
+          "parameterValue": "20mA"
+        },
+        {
+          "parameterName": "Mounting Style",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "40mW"
+        },
+        {
+          "parameterName": "Voltage - Forward(Vf)",
+          "parameterValue": "1.8V~2.4V"
+        },
+        {
+          "parameterName": "Viewing Angle",
+          "parameterValue": "120°"
+        },
+        {
+          "parameterName": "Luminous Intensity",
+          "parameterValue": "300mcd"
+        },
+        {
+          "parameterName": "Lens Color",
+          "parameterValue": "Water Clear"
+        },
+        {
+          "parameterName": "Diode Configuration",
+          "parameterValue": "Discrete Diode"
+        },
+        {
+          "parameterName": "Peak Wavelength",
+          "parameterValue": "645nm"
+        },
+        {
+          "parameterName": "Lamp Holder Type",
+          "parameterValue": "1.6mm x 0.8mm square LED"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8763907065070653440"
+    },
+    {
+      "componentCode": "C20917",
+      "componentModel": "AO3400A",
+      "componentBrandEn": "Alpha & Omega Semicon",
+      "componentSpecification": "SOT-23",
+      "firstTypeName": "Transistors/Thyristors",
+      "secondTypeName": "MOSFETs",
+      "libraryType": "base",
+      "description": "-55℃~+150℃ 1 N-channel 1.45V 1.4W 30V 48mΩ@2.5V 5.7A 50pF 630pF 75pF 7nC@10V N-Channel SOT-23 MOSFETs ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8550723985357750272",
+      "solderJointCount": 3,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 49,
+          "unitPrice": 0.0779
+        },
+        {
+          "startQuantity": 50,
+          "endQuantity": 149,
+          "unitPrice": 0.0614
+        },
+        {
+          "startQuantity": 150,
+          "endQuantity": 499,
+          "unitPrice": 0.0528
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 2999,
+          "unitPrice": 0.0459
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 5999,
+          "unitPrice": 0.0435
+        },
+        {
+          "startQuantity": 6000,
+          "endQuantity": -1,
+          "unitPrice": 0.0418
+        }
+      ],
+      "stockCount": 1106618,
+      "parameters": [
+        {
+          "parameterName": "Current - Continuous Drain(Id)",
+          "parameterValue": "5.7A"
+        },
+        {
+          "parameterName": "Pd - Power Dissipation",
+          "parameterValue": "1.4W"
+        },
+        {
+          "parameterName": "Drain to Source Voltage",
+          "parameterValue": "30V"
+        },
+        {
+          "parameterName": "Gate Charge(Qg)",
+          "parameterValue": "7nC@10V"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+150℃"
+        },
+        {
+          "parameterName": "Number",
+          "parameterValue": "1 N-channel"
+        },
+        {
+          "parameterName": "Configuration",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "N-Channel"
+        },
+        {
+          "parameterName": "Output Capacitance(Coss)",
+          "parameterValue": "75pF"
+        },
+        {
+          "parameterName": "RDS(on)",
+          "parameterValue": "48mΩ@2.5V"
+        },
+        {
+          "parameterName": "Vgs",
+          "parameterValue": "±12V"
+        },
+        {
+          "parameterName": "Reverse Transfer Capacitance (Crss@Vds)",
+          "parameterValue": "50pF"
+        },
+        {
+          "parameterName": "Input Capacitance(Ciss)",
+          "parameterValue": "630pF"
+        },
+        {
+          "parameterName": "Gate Threshold Voltage (Vgs(th))",
+          "parameterValue": "1.45V"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1811081213_Alpha---Omega-Semicon-AO3400A_C20917.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8550723985357750272"
+    },
+    {
+      "componentCode": "C8598",
+      "componentModel": "B5819W SL",
+      "componentBrandEn": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+      "componentSpecification": "SOD-123",
+      "firstTypeName": "Diodes",
+      "secondTypeName": "Schottky Diodes",
+      "libraryType": "base",
+      "description": "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579707605708554240",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 199,
+          "unitPrice": 0.0237
+        },
+        {
+          "startQuantity": 200,
+          "endQuantity": 599,
+          "unitPrice": 0.0178
+        },
+        {
+          "startQuantity": 600,
+          "endQuantity": 2999,
+          "unitPrice": 0.0151
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 8999,
+          "unitPrice": 0.0131
+        },
+        {
+          "startQuantity": 9000,
+          "endQuantity": 20999,
+          "unitPrice": 0.0123
+        },
+        {
+          "startQuantity": 21000,
+          "endQuantity": -1,
+          "unitPrice": 0.0118
+        }
+      ],
+      "stockCount": 2019204,
+      "parameters": [
+        {
+          "parameterName": "Current - Rectified",
+          "parameterValue": "1A"
+        },
+        {
+          "parameterName": "Voltage - DC Reverse(Vr)",
+          "parameterValue": "40V"
+        },
+        {
+          "parameterName": "Diode Configuration",
+          "parameterValue": "Standalone"
+        },
+        {
+          "parameterName": "Voltage - Forward(Vf@If)",
+          "parameterValue": "600mV@1A"
+        },
+        {
+          "parameterName": "Reverse Leakage Current (Ir)",
+          "parameterValue": "1mA@40V"
+        },
+        {
+          "parameterName": "Operating Junction Temperature Range",
+          "parameterValue": "-"
+        },
+        {
+          "parameterName": "Non-Repetitive Peak Forward Surge Current",
+          "parameterValue": "9A"
+        },
+        {
+          "parameterName": "Power Dissipation",
+          "parameterValue": "500mW"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--B5819W-SL_C8598.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579707605708554240"
+    },
+    {
+      "componentCode": "C23733",
+      "componentModel": "CL05A475MP5NRNC",
+      "componentBrandEn": "Samsung Electro-Mechanics",
+      "componentSpecification": "0402",
+      "firstTypeName": "Capacitors",
+      "secondTypeName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+      "libraryType": "base",
+      "description": "10V 4.7uF X5R ±20% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579707315714920448",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 499,
+          "unitPrice": 0.0095
+        },
+        {
+          "startQuantity": 500,
+          "endQuantity": 1499,
+          "unitPrice": 0.0074
+        },
+        {
+          "startQuantity": 1500,
+          "endQuantity": 9999,
+          "unitPrice": 0.0064
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 19999,
+          "unitPrice": 0.0058
+        },
+        {
+          "startQuantity": 20000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0055
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": -1,
+          "unitPrice": 0.0053
+        }
+      ],
+      "stockCount": 4559544,
+      "parameters": [
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "X5R"
+        },
+        {
+          "parameterName": "Capacitance",
+          "parameterValue": "4.7uF"
+        },
+        {
+          "parameterName": "Voltage Rating",
+          "parameterValue": "10V"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±20%"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A475MP5NRNC_C23733.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579707315714920448"
+    },
+    {
+      "componentCode": "C1548",
+      "componentModel": "0402CG150J500NT",
+      "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Capacitors",
+      "secondTypeName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+      "libraryType": "base",
+      "description": "15pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8770987753536401408",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0019
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0015
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0012
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.001
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0009
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0009
+        }
+      ],
+      "stockCount": 1186578,
+      "parameters": [
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "C0G"
+        },
+        {
+          "parameterName": "Capacitance",
+          "parameterValue": "15pF"
+        },
+        {
+          "parameterName": "Voltage Rating",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±5%"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0402CG150J500NT_C1548.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8770987753536401408"
+    },
+    {
+      "componentCode": "C19702",
+      "componentModel": "CL10A106KP8NNNC",
+      "componentBrandEn": "Samsung Electro-Mechanics",
+      "componentSpecification": "0603",
+      "firstTypeName": "Capacitors",
+      "secondTypeName": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+      "libraryType": "base",
+      "description": "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579707107920437248",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 199,
+          "unitPrice": 0.0111
+        },
+        {
+          "startQuantity": 200,
+          "endQuantity": 599,
+          "unitPrice": 0.0084
+        },
+        {
+          "startQuantity": 600,
+          "endQuantity": 3999,
+          "unitPrice": 0.0072
+        },
+        {
+          "startQuantity": 4000,
+          "endQuantity": 7999,
+          "unitPrice": 0.0063
+        },
+        {
+          "startQuantity": 8000,
+          "endQuantity": 19999,
+          "unitPrice": 0.006
+        },
+        {
+          "startQuantity": 20000,
+          "endQuantity": -1,
+          "unitPrice": 0.0058
+        }
+      ],
+      "stockCount": 11277523,
+      "parameters": [
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "X5R"
+        },
+        {
+          "parameterName": "Capacitance",
+          "parameterValue": "10uF"
+        },
+        {
+          "parameterName": "Voltage Rating",
+          "parameterValue": "10V"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±10%"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL10A106KP8NNNC_C19702.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579707107920437248"
+    },
+    {
+      "componentCode": "C22775",
+      "componentModel": "0603WAF1000T5E",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0603",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 100mW 100Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579706114222985216",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0016
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 4999,
+          "unitPrice": 0.0013
+        },
+        {
+          "startQuantity": 5000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0011
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0009
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0008
+        }
+      ],
+      "stockCount": 12929209,
+      "parameters": [
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "100Ω"
+        },
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "100mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "75V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF1000T5E_C22775.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579706114222985216"
+    },
+    {
+      "componentCode": "C25905",
+      "componentModel": "0402WGF5101TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 5.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579706036003409920",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0006
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0005
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0005
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0004
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0004
+        }
+      ],
+      "stockCount": 4509648,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "5.1kΩ"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF5101TCE_C25905.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579706036003409920"
+    },
+    {
+      "componentCode": "C25105",
+      "componentModel": "0402WGF330JTCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 33Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579706024418607104",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0011
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0009
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0007
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0007
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0006
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0006
+        }
+      ],
+      "stockCount": 3483070,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "33Ω"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311900_UNI-ROYAL-Uniroyal-Elec-0402WGF330JTCE_C25105.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579706024418607104"
+    },
+    {
+      "componentCode": "C25779",
+      "componentModel": "0402WGF3302TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 33kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579706021431853056",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0031
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0024
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.002
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0018
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0015
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0015
+        }
+      ],
+      "stockCount": 1849465,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "33kΩ"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010100_UNI-ROYAL-Uniroyal-Elec-0402WGF3302TCE_C25779.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579706021431853056"
+    },
+    {
+      "componentCode": "C25768",
+      "componentModel": "0402WGF2202TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 22kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579705997331927040",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.001
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0007
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0006
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0005
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0005
+        }
+      ],
+      "stockCount": 1450582,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "22kΩ"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010100_UNI-ROYAL-Uniroyal-Elec-0402WGF2202TCE_C25768.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579705997331927040"
+    },
+    {
+      "componentCode": "C25900",
+      "componentModel": "0402WGF4701TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 4.7kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579705941367193600",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0016
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0012
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.001
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0009
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0008
+        }
+      ],
+      "stockCount": 14340588,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "4.7kΩ"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "EAR99",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF4701TCE_C25900.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579705941367193600"
+    },
+    {
+      "componentCode": "C25879",
+      "componentModel": "0402WGF2201TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 2.2kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579705935700279296",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0011
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0007
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0006
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0005
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0005
+        }
+      ],
+      "stockCount": 3685931,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "2.2kΩ"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF2201TCE_C25879.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579705935700279296"
+    },
+    {
+      "componentCode": "C11702",
+      "componentModel": "0402WGF1001TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579705924167974912",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.001
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0007
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0006
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0006
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0006
+        }
+      ],
+      "stockCount": 25847387,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "1kΩ"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579705924167974912"
+    },
+    {
+      "componentCode": "C25744",
+      "componentModel": "0402WGF1002TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8556212101498380288",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.001
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0007
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0006
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0005
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0005
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0005
+        }
+      ],
+      "stockCount": 27782525,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "10kΩ"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0402WGF1002TCE_C25744.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8556212101498380288"
+    },
+    {
+      "componentCode": "C25741",
+      "componentModel": "0402WGF1003TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579705919464263680",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.0013
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.001
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0007
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0007
+        }
+      ],
+      "stockCount": 10230066,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "100kΩ"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010100_UNI-ROYAL-Uniroyal-Elec-0402WGF1003TCE_C25741.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579705919464263680"
+    },
+    {
+      "componentCode": "C25117",
+      "componentModel": "0402WGF4700TCE",
+      "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
+      "componentSpecification": "0402",
+      "firstTypeName": "Resistors",
+      "secondTypeName": "Chip Resistor - Surface Mount",
+      "libraryType": "base",
+      "description": "-55℃~+155℃ 470Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS",
+      "datasheetUrl": "https://jlcpcb.com/api/file/downloadByFileSystemAccessId/8579705913233424384",
+      "solderJointCount": 2,
+      "priceRanges": [
+        {
+          "startQuantity": 1,
+          "endQuantity": 999,
+          "unitPrice": 0.001
+        },
+        {
+          "startQuantity": 1000,
+          "endQuantity": 2999,
+          "unitPrice": 0.0008
+        },
+        {
+          "startQuantity": 3000,
+          "endQuantity": 9999,
+          "unitPrice": 0.0007
+        },
+        {
+          "startQuantity": 10000,
+          "endQuantity": 49999,
+          "unitPrice": 0.0006
+        },
+        {
+          "startQuantity": 50000,
+          "endQuantity": 50199,
+          "unitPrice": 0.0005
+        },
+        {
+          "startQuantity": 50200,
+          "endQuantity": -1,
+          "unitPrice": 0.0005
+        }
+      ],
+      "stockCount": 1931374,
+      "parameters": [
+        {
+          "parameterName": "Power(Watts)",
+          "parameterValue": "62.5mW"
+        },
+        {
+          "parameterName": "Resistance",
+          "parameterValue": "470Ω"
+        },
+        {
+          "parameterName": "Voltage-Supply(Max)",
+          "parameterValue": "50V"
+        },
+        {
+          "parameterName": "Type",
+          "parameterValue": "Thick Film Resistor"
+        },
+        {
+          "parameterName": "Tolerance",
+          "parameterValue": "±1%"
+        },
+        {
+          "parameterName": "Temperature Coefficient",
+          "parameterValue": "±100ppm/℃"
+        },
+        {
+          "parameterName": "Operating Temperature",
+          "parameterValue": "-55℃~+155℃"
+        }
+      ],
+      "assemblyComponentFlag": false,
+      "eccnCode": "",
+      "rohsFlag": true,
+      "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311900_UNI-ROYAL-Uniroyal-Elec-0402WGF4700TCE_C25117.pdf",
+      "dataManualOfficialLink": "",
+      "dataManualFileAccessId": "8579705913233424384"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+* Q6 - the 12 MHz clock: RP2354B GPIO23 -> R13 33R -> ~30 mm trace -> iCE40 pin 35 (6 pF),
+* with a ~10 mm stub to the unfitted J6 header carrying a 2 pF probe.  ngspice -b q6_clock.cir
+* The driver is a linear source + resistor: no I/V curve, no package, no clamp diodes.
+.param rdrv = 35
+.param rs = 33
+.param z0 = 70
+.param tr = 1n
+.param lmm = 30
+.param stubmm = 10
+.param crx = 6p
+.param cprobe = 2p
+Vd d 0 PULSE(0 3.3 2n {tr} {tr} {41.6667n-tr} 83.3333n)
+Rd d p {rdrv}
+Rs p a {rs+1m}
+T1 a 0 rx 0 Z0={z0} TD={lmm*6p}
+Crx rx 0 {crx}
+T2 rx 0 st 0 Z0={z0} TD={stubmm*6p}
+Cst st 0 {cprobe}
+Bdv dv 0 V = ddt(v(rx))*1n
+.control
+tran 5p 90n 0 5p
+meas tran vmax max v(rx) from=0 to=83n
+meas tran vmin min v(rx) from=0 to=83n
+meas tran t10 when v(rx)=0.33 rise=1
+meas tran t50 when v(rx)=1.65 rise=1
+meas tran t90 when v(rx)=2.97 rise=1
+meas tran t90f when v(rx)=2.97 fall=last
+meas tran t10f when v(rx)=0.33 fall=last
+meas tran dv_min_rise min v(dv) from=$&t10 to=$&t90
+meas tran dv_max_fall max v(dv) from=$&t90f to=$&t10f
+meas tran ringback_hi min v(rx) from=$&t90 to=40n
+meas tran ringback_lo max v(rx) from=$&t10f to=83n
+.endc
+.end

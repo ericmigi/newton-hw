@@ -1,0 +1,18 @@
+* Q3 - DC level of VCCPLL: U15 -> R10 100R -> VCCPLL, loaded by R14+R15 (55k) and the PLL.
+* Only the LDO model (set to the output voltage under test), R10 and the divider.  ngspice -b q3_dc.cir
+.param ldo_vset = 1.2
+.param ipll = 0.1m
+.param icore = 0.1m
+.include models.inc
+V5 v5 0 4.7
+XU15 v5 p1v2 0 ME6211 vset={ldo_vset}
+Icore p1v2 0 {icore}
+R10 p1v2 vccpll 100
+Ipll vccpll 0 {ipll}
+R14 vccpll sense 33k
+R15 sense 0 22k
+.control
+op
+print v(p1v2) v(vccpll) v(sense)
+.endc
+.end

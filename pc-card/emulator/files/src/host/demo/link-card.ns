@@ -1,0 +1,105 @@
+// The Newton Link Card (docs/pcmcia/link-card.md): a PC card that is
+// neither memory nor a disk - a small register window with a computer and
+// a network behind it (hal/host/HostLinkCard.h has the register contract,
+// HostLinkCard.cpp the host's model of the card).  The card goes in socket
+// 0; the card server reads its CIS and the card's handler
+// (pcmcia/LinkCard.h) takes it; the driver then has the card echo a
+// request through its data port (a byte at a time: the card has eight data
+// lines) and fetch a URL from the host's web server (tools/host/httpserve.py over demo/www), the
+// body coming back a chunk at a time, each announced by the card's
+// interrupt; a connection nobody answers is the card's error; the card is
+// pulled out.
+//
+//   python tools/host/httpserve.py --dir src/host/demo/www --port 0 -- \
+//       build/host/host/newton --headless 120 --script src/host/demo/link-card.ns
+
+HostInclude("common.ns");			// waitFor, walkSetup
+HostInclude("walkhelpers.ns");		// wtCheck, the steps
+
+wtName := "link-card";
+lcBase := "http://127.0.0.1:" & HostGetEnv("NEWTON_HTTP_PORT") & "/";
+lcSocketInfo := func() begin
+	local found := nil;
+	foreach s in GetCardInfo().socketInfos do if s.socketNumber = 0 then found := s;
+	found
+end;
+
+// A request made of the card and its whole answer gathered:
+// andThen(the answer's bytes as a string, the last status, the chunks)
+lcExchange := func(command, text, andThen) begin
+	local answer := "";
+	local chunks := 0;
+	local first := LinkCardStatus(0).interrupts;
+	local before := first;
+	local next;
+	next := func() call waitFor with ("link-card: the card ready", func() begin
+			local s := LinkCardStatus(0);
+			s and not s.busy and (s.error or s.ready) and s.interrupts > before
+		end, func() begin
+			local s := LinkCardStatus(0);
+			local chunk := LinkCardReceive(0);
+			for i := 0 to Length(chunk) - 1 do answer := answer & Chr(ExtractByte(chunk, i));
+			chunks := chunks + 1;
+			before := s.interrupts;
+			if s.more then call next with ()
+			else begin
+				if LinkCardStatus(0).interrupts - first <> chunks then
+					call wtCheck with ("an interrupt for each chunk", nil, "(" & LinkCardStatus(0).interrupts - first & " for " & chunks & ")");
+				call andThen with (answer, s, chunks);
+			end;
+		end, 30);
+	LinkCardSend(0, command, text);
+	call next with ();
+end;
+
+lcGetStep := func(done)
+	call lcExchange with ('get, lcBase & "story.txt", func(answer, status, chunks) begin
+		Print("link-card: GET story.txt: status " & status.result & ", " & StrLen(answer) & " bytes in " & chunks & " chunks");
+		call wtCheck with ("the page fetched through the card", status.result = 200 and StrLen(answer) > 256
+			and BeginsWith(answer, "The Host Story") and StrPos(answer, "The end.", StrLen(answer) - 12) and chunks = 2,
+			"(" & status.result & ", " & StrLen(answer) & " bytes, " & chunks & " chunks)");
+		call done with ();
+	end);
+
+lcEchoStep := func(done) begin
+	local text := "Hello from the Newton, an odd number of bytes";		// 45
+	call lcExchange with ('echo, text, func(answer, status, chunks) begin
+		call wtCheck with ("the card's echo", StrEqual(answer, text) and status.result = 0 and not status.error, "(got \"" & answer & "\")");
+		call done with ();
+	end);
+end;
+
+wtSteps := [
+	func(done) begin
+		Print({inserted: HostInsertCard(0, "link:") = nil});
+		call waitFor with ("link-card: the card recognised", func() LinkCardStatus(0) and call lcSocketInfo with (), func() begin
+				local info := call lcSocketInfo with ();
+				Print(info);
+				call wtCheck with ("the card's CIS read", info and StrEqual(info.cisManufacturerName, "newton-hw")
+					and StrEqual(info.cisProductName, "Link Card") and info.cisManufacturerId = 0x4E48, "(not as the card says)");
+				call wtCheck with ("the card's handler has it", info and SetContains(info.cardTypes, 'link) and LinkCardStatus(0), "(no 'link device)");
+				call done with ();
+			end, 60);
+	end,
+	lcEchoStep,
+	lcGetStep,
+	func(done)
+		call lcExchange with ('get, lcBase & "no-such-page", func(answer, status, chunks) begin
+			call wtCheck with ("a page that is not there", status.result = 404 and not status.error, "(" & status.result & ")");
+			call done with ();
+		end),
+	func(done)
+		call lcExchange with ('get, "http://127.0.0.1:1/", func(answer, status, chunks) begin
+			call wtCheck with ("a connection refused is the card's error", status.error and status.result = 2 and StrLen(answer) = 0, "(" & status.result & ")");
+			call done with ();
+		end),
+	func(done) begin
+		HostRemoveCard(0);
+		call waitFor with ("link-card: the card gone", func() not LinkCardStatus(0), func() begin
+				call wtCheck with ("the card pulled out", not LinkCardStatus(0) and not call lcSocketInfo with (), "(still there)");
+				Print("link-card: done, " & wtFailures & " failed");
+				HostQuit();
+			end, 30);
+	end];
+
+call walkSetup with ([2, 0, 45, 34, 14, 37], wtNext);		// "Daniel"

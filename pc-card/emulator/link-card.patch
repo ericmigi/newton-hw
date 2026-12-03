@@ -1,0 +1,1572 @@
+diff --git a/docs/codebase-map.md b/docs/codebase-map.md
+index de709a8a..5555d4e8 100644
+--- a/docs/codebase-map.md
++++ b/docs/codebase-map.md
+@@ -260,7 +260,7 @@ The system alerts are `src/alert/` (`AlertManager.h`): boxes drawn straight into
+ 
+ See also `docs/system/README.md`.
+ 
+-`src/pcmcia/` holds the card side (a card's CIS - `CardCISIterator.h`, `PCMCIA20Parser.h` - the memory card handler - `CHMemModem.h`, `CardHandler.h` - and the card power, over `hal/CardSocket.h`, the host's socket being `hal/host/HostCardSocket.cpp` over `hal/host/HostCard.h`, a card image in Einstein's TLinearCard container; a flash card's TFlash is `stores/flash/CardFlash.h`; `pcmcia/CardServer.h` the card server (`TCardPartHandler::Install`/`Remove` add and remove a package's card handler) - 'cdsv' watching the sockets, 'cdpr' reading a new card's CIS and offering it to the handlers, a new card announced as a 'card' system event, nothing detected until the application sends its port (message 100); a memory card is a host file in Einstein's TLinearCard layout - `newton --card file`, for scripts `HostCreateCard`/`HostInsertCard`/`HostRemoveCard` (`src/host/demo/card.ns`, ctest `host.NewtonCard`; `tools/cards/linearcard.py info|make` reads and makes card images; a card's own package - Apple's CIS tuple 0x8e - loads when the card goes in, from attribute memory through `pcmcia/CardPipe.h`'s `TCardPipe` as a stream, so its frames part must be NSOF: `tools/cards/streamedpkg.py`, `linearcard.py make --attr-package`; the ROM's InstallFormPart reads `deviceNumber` as a variable, so a 'form part off a card never installs - a ROM bug, kept, `docs/curiosities.md`; ctest `host.NewtonCardPackage`; an ATA card is `pcmcia/ATA.h`'s TATASimple - the ROM's own driver, programmed I/O through the task file over `hal/CardBus.h`, on the host `hal/host/HostATA.cpp`'s CompactFlash model over an image of type 0xD, `NEWTON_TRACE_ATA` - and `CardATALoader.h`'s TCardATALoader, which reads the card's Apple partition map and loads the packages of its Apple_Newton_Driver and Apple_Newton partitions; the ROM has no handler or store for one, which a driver package such as Kallisys's ATA Support brings: `tools/cards/atacard.py make|info`, ctests `pcmcia.ATACard`, `host.NewtonATACard`, `docs/stores/README.md` 'ATA cards'); the PSS manager ('pssm, `stores/flash/PSSManager.h`) makes a store for each device a new card names and sends the newt world 'stor, which mounts it (`newt/StorageCards.h`) through the ROM's NewtonScript `HandleCardEvent`, whose dialogs appear; `HostMountStores` starts the card server and the PSS manager) and `src/system/` what a script may ask of the machine itself (`SystemNatives.h`: `GetSerialNumber` over `hal/System.h`'s `GetSystemSerialNumber`, the host having a fixed number of its own where the Newton reads a one-wire chip; `os600/user/UserPersistent.h` what the kernel keeps across a warm restart - the tablet calibration, the patch info, `InternalRAMInfo` (the RAM size Gestalt reports); `GetHeapStats` over the pointer, handle and frames heaps (`docs/memory/README.md`: the host's `TotalSystemFree` answered 0 until it had someone to ask); the power manager and sleep are `src/power/` (`PowerManager.h`: 'pg&e, `CyclePower`; `BatteryDriver.h`: `PBatteryDriver`, a machine's own PMainBatteryDriver first; host: the host's own battery through `power/host/HostBattery.h` - a board's gauge (`HostBatterySetSource`: the T-Deck Pro's BQ27220), else Windows' `GetSystemPowerStatus`, macOS's IOKit, Linux's `/sys/class/power_supply` by type - low at 10%, a host without one reported as fresh cells; `HostSetBattery(frame|'none|nil)` pins a reading for tests; F12 power switch, F11 backlight, `HostWakeAfter`/`HostPowerSwitch` for scripts, `NEWTON_TRACE_POWER`) - `docs/power/README.md` - and `ConfigServer.h`: `TNSConfigServer`, protoConfigServer's C++ side, which `CSInstantiate` hangs off the script's `ciPrivate` slot, keeping the service's four characters and the configuration's name; `GetConfig`/`SetConfig`/`Dispose` over `TUConfigServer` (`os600/user/UserConfigServer.cpp`), which is the name server under another name: a service's default configuration is registered under the service's four characters).
++`src/pcmcia/` holds the card side (a card's CIS - `CardCISIterator.h`, `PCMCIA20Parser.h` - the memory card handler - `CHMemModem.h`, `CardHandler.h` - and the card power, over `hal/CardSocket.h`, the host's socket being `hal/host/HostCardSocket.cpp` over `hal/host/HostCard.h`, a card image in Einstein's TLinearCard container; a flash card's TFlash is `stores/flash/CardFlash.h`; `pcmcia/CardServer.h` the card server (`TCardPartHandler::Install`/`Remove` add and remove a package's card handler) - 'cdsv' watching the sockets, 'cdpr' reading a new card's CIS and offering it to the handlers, a new card announced as a 'card' system event, nothing detected until the application sends its port (message 100); a memory card is a host file in Einstein's TLinearCard layout - `newton --card file`, for scripts `HostCreateCard`/`HostInsertCard`/`HostRemoveCard` (`src/host/demo/card.ns`, ctest `host.NewtonCard`; `tools/cards/linearcard.py info|make` reads and makes card images; a card's own package - Apple's CIS tuple 0x8e - loads when the card goes in, from attribute memory through `pcmcia/CardPipe.h`'s `TCardPipe` as a stream, so its frames part must be NSOF: `tools/cards/streamedpkg.py`, `linearcard.py make --attr-package`; the ROM's InstallFormPart reads `deviceNumber` as a variable, so a 'form part off a card never installs - a ROM bug, kept, `docs/curiosities.md`; ctest `host.NewtonCardPackage`; an ATA card is `pcmcia/ATA.h`'s TATASimple - the ROM's own driver, programmed I/O through the task file over `hal/CardBus.h`, on the host `hal/host/HostATA.cpp`'s CompactFlash model over an image of type 0xD, `NEWTON_TRACE_ATA` - and `CardATALoader.h`'s TCardATALoader, which reads the card's Apple partition map and loads the packages of its Apple_Newton_Driver and Apple_Newton partitions; the ROM has no handler or store for one, which a driver package such as Kallisys's ATA Support brings: `tools/cards/atacard.py make|info`, ctests `pcmcia.ATACard`, `host.NewtonATACard`, `docs/stores/README.md` 'ATA cards'; a card that is registers with a computer behind them - the newton-hw project's - is the Newton Link Card, `docs/pcmcia/link-card.md`: `hal/host/HostLinkCard.h` has its register contract and `HostLinkCard.cpp` the model (ECHO, an HTTP GET over the host's sockets), `pcmcia/LinkCard.h` its handler and driver, `newton --card link:` / `HostInsertCard(0, "link:")`, `LinkCardSend`/`LinkCardStatus`/`LinkCardReceive` for scripts, `src/host/demo/link-card.ns`, ctest `host.NewtonLinkCard`; the page also says what the host does and does not model of a PC card - no I/O space, no WAIT#, registers only where a driver goes through `hal/CardBus.h`); the PSS manager ('pssm, `stores/flash/PSSManager.h`) makes a store for each device a new card names and sends the newt world 'stor, which mounts it (`newt/StorageCards.h`) through the ROM's NewtonScript `HandleCardEvent`, whose dialogs appear; `HostMountStores` starts the card server and the PSS manager) and `src/system/` what a script may ask of the machine itself (`SystemNatives.h`: `GetSerialNumber` over `hal/System.h`'s `GetSystemSerialNumber`, the host having a fixed number of its own where the Newton reads a one-wire chip; `os600/user/UserPersistent.h` what the kernel keeps across a warm restart - the tablet calibration, the patch info, `InternalRAMInfo` (the RAM size Gestalt reports); `GetHeapStats` over the pointer, handle and frames heaps (`docs/memory/README.md`: the host's `TotalSystemFree` answered 0 until it had someone to ask); the power manager and sleep are `src/power/` (`PowerManager.h`: 'pg&e, `CyclePower`; `BatteryDriver.h`: `PBatteryDriver`, a machine's own PMainBatteryDriver first; host: the host's own battery through `power/host/HostBattery.h` - a board's gauge (`HostBatterySetSource`: the T-Deck Pro's BQ27220), else Windows' `GetSystemPowerStatus`, macOS's IOKit, Linux's `/sys/class/power_supply` by type - low at 10%, a host without one reported as fresh cells; `HostSetBattery(frame|'none|nil)` pins a reading for tests; F12 power switch, F11 backlight, `HostWakeAfter`/`HostPowerSwitch` for scripts, `NEWTON_TRACE_POWER`) - `docs/power/README.md` - and `ConfigServer.h`: `TNSConfigServer`, protoConfigServer's C++ side, which `CSInstantiate` hangs off the script's `ciPrivate` slot, keeping the service's four characters and the configuration's name; `GetConfig`/`SetConfig`/`Dispose` over `TUConfigServer` (`os600/user/UserConfigServer.cpp`), which is the name server under another name: a service's default configuration is registered under the service's four characters).
+ 
+ ## The boot: init scripts
+ 
+diff --git a/docs/curiosities.md b/docs/curiosities.md
+index 3934b769..ce758bfd 100644
+--- a/docs/curiosities.md
++++ b/docs/curiosities.md
+@@ -2676,3 +2676,18 @@ is `bottom - 3 - 3`), "Jeremy Wyld".  The name comes up in a `protoGlance`
+ Adventure) to the sound of `cuckooSound`.  The bottom right corner is
+ left out because the slip's close button sits there; any other tap goes
+ on to the inherited click script.
++
++## A card of an unknown kind is looked up under a name nobody gave
++
++The ROM's NewtonScript `WeirdCardInserted` (romsrc
++`objects/system/cardEventhandlers.ns`), told of a card with no store,
++goes through its device types: storage, `'comm`, and otherwise
++`GetRoot().(cardType)` - opening, it seems, a root view named after the
++type, so that an application could come up when its card goes in.  But
++the function has no `cardType` (the loop's variable is the type), so the
++lookup throws -48807 and neither the view nor the "unrecognized card"
++alert appears.  No ROM card handler names a device of another type, so
++the ROM never gets there; the host's Newton Link Card (`'link`,
++docs/pcmcia/link-card.md) does, and ctest `host.NewtonLinkCard` runs
++through it.  A driver package that defines a global `cardType` would
++make the line work as it was presumably meant to.
+diff --git a/docs/pcmcia/link-card.md b/docs/pcmcia/link-card.md
+new file mode 100644
+index 00000000..ae9027a1
+--- /dev/null
++++ b/docs/pcmcia/link-card.md
+@@ -0,0 +1,236 @@
++# The Newton Link Card (a simulated PC card with registers)
++
++A proof, in the host build, of the software side of the newton-hw project's
++card (an RP2354B and Wi-Fi behind an FPGA bus slave on a PC Card bus: D0-D7
++and A0-A9 only): the Newton recognises such a card, a driver talks to its registers,
++and a page is fetched through it.  Nothing here has touched hardware.
++
++| Piece | File |
++|---|---|
++| The register contract (the firmware's too) and the model's interface | `src/hal/host/HostLinkCard.h` |
++| The model: registers, the CIS, a stand-in for the firmware (ECHO, HTTP GET over the host's sockets) | `src/hal/host/HostLinkCard.cpp` |
++| Routing: which card a bus access belongs to | `HostCardLinkWindow` (`HostCard.cpp`), the four `CardBus*` functions (`HostATA.cpp`) |
++| The Newton side: `TLinkCardHandler` and the driver's three calls | `src/pcmcia/LinkCard.h`, `.cpp` |
++| For scripts: `LinkCardSend`, `LinkCardStatus`, `LinkCardReceive` | `src/host/HostCards.cpp` |
++| Demo and ctest `host.NewtonLinkCard` | `src/host/demo/link-card.ns` |
++
++## Running it
++
++    python tools/host/httpserve.py --dir src/host/demo/www --port 0 -- \
++        build/host/host/newton --headless 120 --script src/host/demo/link-card.ns
++    ctest --test-dir build/host -R NewtonLinkCard --output-on-failure
++
++`newton --card link:` starts with the card in socket 0; a script puts it in
++with `HostInsertCard(0, "link:")` (there is no image file: the model is the
++card).  Then
++
++    LinkCardSend(0, 'get, "http://127.0.0.1:8000/story.txt");   // or 'echo
++    LinkCardStatus(0)       // {busy, ready, more, error, result, interrupts}; nil with no card
++    LinkCardReceive(0)      // the current chunk, a binary; asks for the next if there is more
++
++A script waits for `ready` (or `error`) between chunks; reading the status
++is what gives the model's firmware its turn.
++
++## What the host models of a PC card
++
++Established by reading `src/hal/host/` (`HostCard.cpp`, `HostCardSocket.cpp`,
++`HostATA.cpp`) and `src/hal/CardBus.h`.
++
++| | Modelled | Not modelled |
++|---|---|---|
++| Attribute memory | Host memory holding the CIS (CIS byte i at card address 2i, window offset `a ^ 3`); read directly by the parser.  Register side effects only where a driver goes through `CardBus*`: an ATA card's 0x200-0x20F, the Link Card's whole 1 KB | Wrapping at the card's decoded size (the Link Card's CIS is repeated every 1 KB by hand; other cards have 256 KB) |
++| Common memory | Host memory (a flash card's chips through `HostCardFlashWrite`/`Erase`); a register window for ATA (2 KB) and the Link Card (1 KB) through `CardBus*` | Anything a ROM routine reads with a plain load (`ValidateCIS`'s first four bytes) sees the window's backing memory, not the model (the Link Card's is filled with what the unconfigured card reads: the ID at even addresses, FF elsewhere) |
++| I/O space | - | All of it: `IOBaseAddr()` is 0, `IsIOInteface()` false, `SelectIOInterface()` empty (`HostCardSocket.cpp:156,289,423`).  The ATA model is a CompactFlash card in memory mode |
++| READY / IREQ# | One pin: high unless a model holds it low (`GetPCPins`, `HostCardSocket.cpp:301`); `HostCardSocketIREQ` makes the socket's IREQ interrupt pending, delivered to the proc a handler registered | READY as "busy after reset": a card is ready at once |
++| WAIT# | - | Not at all; the speeds the card server sets are discarded (`SetAttributeMemSpeed` etc. are empty, `HostCardSocket.cpp:425-427`) |
++| 8/16-bit lanes | `CardBusReadByte`/`WriteByte` one card byte; `CardBusReadWord`/`WriteWord` an ARM `ldr`/`str` of the aligned 32-bit word, taken as ONE 16-bit cycle of a data port (D0-D7 the byte at the higher window offset).  The Link Card has no word port: a word access in its window is plain memory | CE1#/CE2#, what the other sixteen bits of the ARM's word do on the real bus |
++| Configuration registers | COR, CSR (and ATA's pin replacement and socket-copy) when written through `CardBus*`; the Link Card's COR holds its soft reset and keeps LevIREQ | Pulse interrupt mode (the Link Card's interrupt is a level whatever COR bit 6 says), IOIS8, power-down |
++| Power, reset | Counted (`VccOn`/`VccOff`); the model starts afresh when a card goes in | `PCMCIAReset()` is empty: RESET is not a signal the model sees; voltages and rise times are answers, not behaviour |
++
++So: the host exposes PCMCIA well enough for a card whose registers have side
++effects **in common memory, driven by a driver that goes through
++`hal/CardBus.h`**.  The extension needed was a second pair of "whose window
++is this address in" branches beside the ATA ones - no new interface.
++
++## The register contract
++
++`src/hal/host/HostLinkCard.h` is the contract (one comment, with the enum
++both sides compile against).  The real card has eight data lines (D0-D7, an
++FPGA bus slave), so everything is at an **even** card address, in common
++memory as in attribute memory - the even byte is the one on D0-D7 whether
++the host makes a word cycle (CE1# and CE2#) or a byte cycle (CE1# alone) -
++and every access is a byte access.  Register r is at card address 2r.  In
++short, card addresses:
++
++Attribute memory: the CIS at even addresses 0x000-0x3EE (504 bytes at most;
++the model's is 59: DEVICE, VERS_1 "newton-hw"/"Link Card", MANFID
++0x4E48/0x4C43 - placeholders - FUNCID network, CONFIG, one CFTABLE_ENTRY,
++NO_LINK, END); COR at 0x3F0 and CSR at 0x3F2 (bit 1: interrupt pending),
++there only: 0x3F4-0x3FE read 0.  COR's index 1 turns the registers on; bit 6
++(LevIREQ) is kept and read back; bit 7 (SRESET) is *held* - the card is
++reset (index 0, interrupt cleared, queues empty, STATUS 0) for as long as it
++is set, and the write that clears it only releases the card: its index is
++not taken.  The driver writes 0x41.
++
++Common memory, 0x00-0x1F only (odd addresses and everything above read 0xFF
++and ignore writes):
++
++| r | Address | | |
++|---|---|---|---|
++| 0-3 | 0x00, 0x02, 0x04, 0x06 | R | ID `N L C 1`; answers before configuration, no side effects (see below) |
++| 4 | 0x08 | R / W | STATUS (0x80 BUSY, 0x40 READY, 0x02 MORE, 0x01 ERROR) / COMMAND (0x01 BEGIN, 0x02 NEXT, 0x10 ECHO, 0x20 HTTP GET) |
++| 5 | 0x0A | R / W | IRQ: bit 0 pending / acknowledge, bit 7 enable |
++| 6, 7 | 0x0C, 0x0E | R / W | LENGTH low, high: bytes of the current chunk still in the data port / the request's length |
++| 8 | 0x10 | RW | DATA: one byte for each access.  **There is no 16-bit data port** (the first contract had one: a word access moving two bytes); the driver's and the scripts' `words` argument went with it |
++| 12, 13 | 0x18, 0x1A | R | RESULT low, high |
++
++Before configuration only ID answers: other registers read 0, writes are
++ignored, a DATA read takes nothing.  BEGIN is immediate (both queues
++emptied, STATUS 0, never BUSY); any other command written while BUSY is
++ignored; a command that is taken sets STATUS to exactly BUSY and throws away
++the unread answer bytes.  A request is BEGIN, data, LENGTH, command (1024
++bytes at most); an answer is READY (and the interrupt), LENGTH bytes of DATA
++(a chunk is 2048 at most), NEXT while MORE.
++
++## What the Newton does to a card, and how each fact was found
++
++All of this is read from the reconstruction (whose functions cite the ROM
++addresses they were taken from) and, where it says "run", seen in
++`host.NewtonLinkCard`.  None of it has been measured on an eMate, and the
++eMate's ROM is not the MP2x00 US image this tree reconstructs.
++
++1. **Insertion.** The card-detect interrupt; 20 ms later the pins are read
++   (`CardServer.cpp:47,1023`).  Both CD pins low: `SelectCardCISPower`
++   (`:742`) picks 5 V when both voltage-sense pins are high (open) - a card
++   that grounds either is read at 3.3 V or refused - and sets the attribute memory speed
++   to 300 ns (600 ns at 3.3 V).  Then `VccOn`, `PCMCIAReset()`, and a first
++   look at READY 100 ms later (`:1131-1139`).
++2. **READY.** Polled every 100 ms, fifty times; after five seconds the CIS
++   is read anyway (`:1360-1378`).  A card that boots a microcontroller must
++   hold READY low until it can answer attribute memory, and be up within
++   five seconds.
++3. **The CIS.** `ValidateCIS` first reads common memory bytes 0-3 with
++   plain loads (`PCMCIA20Parser.cpp:1148`: 03 03 01 01 there and in
++   attribute memory means a mirrored CIS; the Link Card's read FF 4C FF 4E in window order - card
++   bytes 3, 2, 1, 0: FF at the odd addresses, the ID at the even ones - seen
++   once with a print in `HostCardInsert`), then attribute memory a byte at
++   a time at even card addresses, the first tuple wanted to be CISTPL_DEVICE
++   with a non-zero link (`:1157-1167`).  Each tuple is read as 0x100 bytes
++   whatever its length (`GetTuple`, `:233`), so reads run up to 510
++   card addresses past the last tuple's start - with a long CIS, into the
++   configuration registers and round the 1 KB wrap: reading those must be
++   harmless.  On the machine each attribute read is followed
++   by a short spin (`CardCISIterator.cpp:18-24`).
++4. **Speeds.** `SetPCMCIAWaitStates` (`CardServer.cpp:884`): attribute
++   300 ns at least; common memory the slowest non-function-specific
++   device's, else 300 ns; a function-specific device (type 0xD, the Link
++   Card's) sets the I/O speed, 165 ns at least.  The host discards them.
++5. **A package on the card.** `LoadCardPackage` (`:933`) reads a
++   CISTPL 0x8E package linearly - attribute memory's odd window bytes one
++   after another through `TCardPipe::ReadChunk` (`CardPipe.cpp:67`), or
++   common memory as it lies.  It is read before the handlers are asked, so
++   a card can carry its own driver.
++6. **Handlers.** Each handler's `RecognizeCard` in turn (`:1168`); the one
++   that takes it gets `InstallServices(socket, card, 0)` and must answer
++   `CardStatus()` with bit 0 set (`:654`).  **The card server never writes
++   COR** (`SelectCardConfiguration` is `return 0`, `:779`): the handler
++   does (`ATASimple.cpp:538`; the Link Card's, `LinkCard.cpp`).
++7. **Bus widths.** Attribute memory and registers: byte accesses.  The
++   ROM's ATA driver moves data with a 32-bit `ldr`/`str` on the data
++   register and keeps sixteen bits (`ATASimple.cpp:448-468`).  The Link
++   Card has eight data lines, so its driver makes byte accesses only, at
++   even card addresses.  Run: 337 bytes fetched, in two chunks.
++8. **Power when idle.** `VccOn`/`VccOff` count (`CardPower.cpp:120,156`);
++   ten seconds after the last `VccOff` (`kVccDefaultTimeout`, `:56`; the
++   idle countdown, `VccIdleOff`, `:459`) the socket's supply goes off.  A
++   card that is a computer loses its state, so its handler holds `VccOn`
++   from `InstallServices` to `RemoveServices`.  When the machine sleeps
++   every handler gets `SuspendServices` and the supply goes off whoever
++   holds it; on waking, `ResumeServices` (`CardServer.cpp:1561,1583`): the
++   card starts cold and must be configured again.  Read, not run: the
++   host's socket cannot show a card losing power.
++9. **Interrupts.** A handler registers a proc for `kSocketCardIREQInt` and
++   enables it (`CardSocket.h:81,180`).  Run: an interrupt taken
++   for every chunk of every answer.  On the host the proc is called because the model
++   called `HostCardSocketIREQ`, not because a pin fell.
++10. **What the user sees.** A card with no store is told to the ROM's
++    NewtonScript as `WeirdCardInserted(socket, ['link])`
++    (`NewtCardEvents.cpp:157`).  For a type that is neither storage nor
++    `'comm` the ROM's script reads `GetRoot().(cardType)` - a variable it
++    does not have (`romsrc/objects/system/cardEventhandlers.ns:156`) - and
++    throws.  Run: the exception is printed, no alert appears, the card
++    works.  With no device at all the 'card' event would carry whatever its
++    message last held (`CardServer.cpp:484`), which is why the handler names
++    one device.
++
++## On a real eMate
++
++The host's C++ cannot be loaded there.  The equivalent is a package with a
++protocol part implementing `TCardHandler` (ARM code, built with the DDK in
++`headers/PCMCIA` and Newton C++ Tools) which the 'cdhl part handler adds to
++the card server (`CardPartHandler.cpp:66`), plus something for scripts: a
++comms tool, or NewtonScript-callable native functions in the package.
++`LinkCard.cpp` is written to be that handler's source: it uses only
++`TCardSocket`, `TCardPCMCIA`, `VccOn`/`VccOff` and byte accesses.
++What it leans on that a Newton lacks is the global table the natives find
++the handler in.
++
++The host can already run such a part: a package's ARM `TCardHandler` is
++loaded on `src/armcpu` and its card windows mapped so that its loads and
++stores go through `CardBus*` (`ARMCardHandler.cpp:194`,
++`PackageNativeCPU.cpp:376-418`, `docs/armcpu/README.md` "Protocol parts").
++Kallisys's ATA Support's `TATACardHandler` runs this way against the ATA
++model in ctest `host.NewtonATASupport.card`, whose pass expression names the
++ARM handler's slots being called and the model's `command ec`
++(`src/host/CMakeLists.txt`; not run for this work: it needs the fixtures and
++was not looked at beyond its definition).  An
++ARM build of the driver against this model is the natural next proof; it
++needs an ARM toolchain that makes Newton packages, which this repository
++does not have.
++
++## Open
++
++- **No driver installed** (the first thing a real eMate will do).  Run
++  once by hand with `LinkCardInstall` taken out: every handler declines
++  the card (the NIE's Lantern handler prints its id string, "Link Card" -
++  it takes a card whose id string an Ethernet driver registered with the
++  name server, `thirdparty/nie/LanternCardHandler.cpp:205`, a road not
++  looked into here), recognition ends in `kError_Unrecognized_Card`
++  (`CardServer.cpp:1251`) and the driver's calls answer nil.  What the
++  user is shown was not looked at, and there is no ctest of it.  Nor was
++  the sleep path run: `ResumeServices` writes COR and the interrupt enable again but
++  does not wait for the card to boot.
++- **Common memory or I/O?** The proof uses common memory because the host
++  has no I/O space.  It is also what needs least of the Newton (no
++  interface switch).  Whether the Voyager delivers IREQ from a card left in
++  the memory interface is not known from this work.
++- **Which byte lane a byte access uses** on the real bus is not measured.
++  The card answers at even addresses only so that it need not be known: a
++  word cycle and a CE1#-only byte cycle both put the even byte on D0-D7.
++- **The CIS still says 1 KB of common memory** (CFTABLE_ENTRY, and
++  `GetDeviceInfo`'s size) though only 0x00-0x1F answers.
++- **Not in the ctest** (the driver never does these): the held reset, the
++  registers before configuration, odd addresses.  Run once by hand, with
++  reads and writes of the model put in `HostCardInsert` and taken out
++  again: unconfigured, ID read 4E 4C 43 01, IRQ (after a write of 0x80),
++  DATA and STATUS 0, addresses 0x09 and 0x20 FF; COR 0xC1 written read
++  0xC0 with STATUS 0, then 0x41 read 0x40 and IRQ still ignored a write,
++  then 0x41 again read 0x41 and IRQ took it; BEGIN after an answer left
++  STATUS 0, LENGTH 0 and IRQ pending.  A command while BUSY being ignored
++  was read, not run.
++- **The card's own driver package (tuple 0x8E)** is not modelled.  The ROM
++  reads it as linear memory; a card that decodes A0-A9 would have to count
++  the address wrapping (the reads are sequential after a 7-byte look at
++  the start, `CardServer.cpp:955-957`) or carry A10 and up.
++- **The model's firmware runs only when STATUS is read** (a `shortcut:` in
++  `HostLinkCard.cpp`), and the fetch is plain HTTP/1.0 to an address the
++  host resolves; https, timeouts and requests over 1 KB are not there.
++- `WeirdCardInserted`'s exception (10 above) wants a decision: live with it,
++  name the device `'comm` (the ROM then tries AutoDock), or have the driver
++  package define what the script looks for.
++- `src/host/esp32/main/newton_sources.cmake` is generated
++  (`tools/tdeck/idf_sources.py`, from a 32-bit build's compile commands)
++  and does not list `hal/host/HostLinkCard.cpp` and `pcmcia/LinkCard.cpp`:
++  **the ESP32 (T-Deck) build will not link until it is regenerated**
++  (`HostCard.cpp`, `HostATA.cpp`, `HostCardSocket.cpp` and `HostStores.cpp`
++  now call into them).
+diff --git a/docs/work-log.md b/docs/work-log.md
+index cae6e74e..ba02ddba 100644
+--- a/docs/work-log.md
++++ b/docs/work-log.md
+@@ -9,6 +9,22 @@ have been done (a newer entry, or the subsystem's own page under
+ work; this log is how and in what order they came to be, with the host
+ bugs and ROM bugs found on the way.
+ 
++## 2026-12-01: The Newton Link Card - a simulated card with registers
++
++For the newton-hw project (a microcontroller and Wi-Fi on a PC Card that
++decodes A0-A9): a model of the card on the host (`hal/host/HostLinkCard.h`,
++which is also the register contract its firmware is to keep), a card
++handler and driver (`pcmcia/LinkCard.h`), and ctest `host.NewtonLinkCard` -
++the card recognised by its CIS, an echo and an HTTP GET through its data
++port (bytes at even addresses: the card has eight data lines), each answer announced by the card's interrupt.  The host
++needed only a second pair of branches in the card bus beside the ATA
++card's.  Found on the way: the card server never writes a card's
++configuration register (the handler does); an idle socket's supply goes off
++after ten seconds unless the handler holds it; the ROM's
++`WeirdCardInserted` throws for a device type that is neither storage nor
++`'comm` (its free variable `cardType`).  Not modelled: I/O space, WAIT#,
++a package on a card of 1 KB.  docs/pcmcia/link-card.md.
++
+ ## 2026-11-27: Card items - an application's data on a Names card
+ 
+ NewtonOS 2.x's own extension of Names (a view definition of type
+diff --git a/src/hal/CMakeLists.txt b/src/hal/CMakeLists.txt
+index 302a200c..7b2750e4 100644
+--- a/src/hal/CMakeLists.txt
++++ b/src/hal/CMakeLists.txt
+@@ -133,13 +133,15 @@ target_include_directories(hal_host_serial PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/ho
+ # put into the socket and taken out) and the socket over it
+ # (host/HostCardSocket.cpp: TCardSocket, CardSocket.h, whose ROM
+ # implementation drives the Voyager's PCMCIA controller), with the card bus
+-# (CardBus.h) and the model of an ATA card behind it (host/HostATA.cpp).
++# (CardBus.h) and the model of an ATA card behind it (host/HostATA.cpp), and
++# the Newton Link Card's (host/HostLinkCard.cpp, over the host's sockets).
+ add_library(hal_host_card STATIC
+     host/HostCard.cpp
+     host/HostCardSocket.cpp
+     host/HostATA.cpp
++    host/HostLinkCard.cpp
+ )
+-target_link_libraries(hal_host_card PUBLIC newton_config hal_host os600_user)
++target_link_libraries(hal_host_card PUBLIC newton_config hal_host os600_user hal_host_sockets)
+ target_include_directories(hal_host_card PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/host)
+ 
+ add_subdirectory(tests)
+diff --git a/src/hal/CardBus.h b/src/hal/CardBus.h
+index 95615768..9e3bbf54 100644
+--- a/src/hal/CardBus.h
++++ b/src/hal/CardBus.h
+@@ -13,7 +13,8 @@
+ 				DEVIATION: the drivers that drive such registers
+ 				(pcmcia/ATASimple.cpp) go through these, and a host routes an
+ 				access in an I/O card's register window to its model of the
+-				card (hal/host/HostATA.cpp); anything else is memory, as on
++				card (hal/host/HostATA.cpp; the Link Card's,
++				hal/host/HostLinkCard.cpp); anything else is memory, as on
+ 				the machine.
+ 
+ 				A word access keeps the ARM's semantics, because the ROM's
+diff --git a/src/hal/host/HostATA.cpp b/src/hal/host/HostATA.cpp
+index f35640e3..a5f20008 100644
+--- a/src/hal/host/HostATA.cpp
++++ b/src/hal/host/HostATA.cpp
+@@ -33,6 +33,7 @@
+ 
+ #include "CardBus.h"
+ #include "HostCard.h"
++#include "HostLinkCard.h"
+ #include "OSErrors.h"
+ 
+ #include <string.h>
+@@ -517,6 +518,9 @@ UByte
+ CardBusReadByte(volatile void* address)
+ {
+ 	ULong socket, offset;
++	Boolean attribute;
++	if (HostCardLinkWindow(address, &socket, &attribute, &offset))
++		return HostLinkCardRead(socket, attribute, offset);
+ 	if (HostCardATAWindow(address, &socket, &offset))
+ 		return ReadRegister(socket, offset);
+ 	if (HostCardATAAttribute(address, &socket, &offset))
+@@ -529,7 +533,10 @@ void
+ CardBusWriteByte(volatile void* address, UByte value)
+ {
+ 	ULong socket, offset;
+-	if (HostCardATAWindow(address, &socket, &offset))
++	Boolean attribute;
++	if (HostCardLinkWindow(address, &socket, &attribute, &offset))
++		HostLinkCardWrite(socket, attribute, offset, value);
++	else if (HostCardATAWindow(address, &socket, &offset))
+ 		WriteRegister(socket, offset, value);
+ 	else if (HostCardATAAttribute(address, &socket, &offset))
+ 		WriteConfig(socket, offset, value);
+diff --git a/src/hal/host/HostCard.cpp b/src/hal/host/HostCard.cpp
+index e5616bf0..0fe1118f 100644
+--- a/src/hal/host/HostCard.cpp
++++ b/src/hal/host/HostCard.cpp
+@@ -7,6 +7,7 @@
+ */
+ 
+ #include "HostCard.h"
++#include "HostLinkCard.h"
+ #include "OSErrors.h"
+ #include "NewtErrors.h"
+ 
+@@ -129,6 +130,7 @@ namespace
+ 	Changed(ULong socket)
+ 	{
+ 		HostATACardChanged(socket);
++		HostLinkCardChanged(socket);
+ 		if (gChangeProc != nil)
+ 			gChangeProc(socket, gCards[socket].fInserted);
+ 	}
+@@ -228,6 +230,32 @@ HostCardInsert(ULong socket, const char* path, Boolean readOnly)
+ 		return kError_Bad_Parameters;
+ 	HostCardRemove(socket);
+ 	HostCardState* card = &gCards[socket];
++	if (strcmp(path, kHostLinkCardPath) == 0)
++	{
++		// the Link Card: its CIS repeating every 1 KB of attribute memory
++		// (the card decodes A0-A9); common memory as a plain load finds it
++		// (ValidateCIS's: the ID at even addresses, FF at odd ones)
++		ULong cisSize;
++		const UByte* cis = HostLinkCardCIS(&cisSize);
++		if (!GetWindows(socket, kLinkCardWindow))
++			return kError_No_Memory;
++		card->fCommon = gWindows[socket].fCommon;
++		card->fAttribute = gWindows[socket].fAttribute;
++		for (ULong a = 0; a < kLinkCardWindow; a++)
++			card->fCommon[a ^ 3] = HostLinkCardRead(socket, false, a);
++		for (ULong o = 0; o < kHostCardAttrSize; o++)
++		{
++			ULong i = ((o % kLinkCardWindow) / 2) ^ 1;
++			card->fAttribute[o] = i < cisSize ? cis[i] : 0;
++		}
++		strcpy(card->fName, "Link Card");
++		card->fCommonSize = kLinkCardWindow;
++		card->fCISSize = cisSize;
++		card->fType = kHostCardTypeLink;
++		card->fInserted = true;
++		Changed(socket);
++		return noErr;
++	}
+ 	FILE* f = readOnly ? nil : fopen(path, "r+b");
+ 	if (f == nil)
+ 	{
+@@ -517,3 +545,25 @@ HostCardATAWindow(const volatile void* address, ULong* socket, ULong* offset)
+ 	}
+ 	return false;
+ }
++
++
++Boolean
++HostCardLinkWindow(const volatile void* address, ULong* socket, Boolean* attribute, ULong* cardAddress)
++{
++	const volatile unsigned char* a = (const volatile unsigned char*) address;
++	for (ULong i = 0; i < kHostCardSockets; i++)
++	{
++		HostCardState* card = Card(i);
++		if (card == nil || card->fType != kHostCardTypeLink)
++			continue;
++		Boolean inAttribute = a >= card->fAttribute && a < card->fAttribute + kLinkCardWindow;
++		if (inAttribute || (a >= card->fCommon && a < card->fCommon + kLinkCardWindow))
++		{
++			*socket = i;
++			*attribute = inAttribute;
++			*cardAddress = (ULong) (a - (inAttribute ? card->fAttribute : card->fCommon)) ^ 3;
++			return true;
++		}
++	}
++	return false;
++}
+diff --git a/src/hal/host/HostCard.h b/src/hal/host/HostCard.h
+index e09a071a..5e305e9f 100644
+--- a/src/hal/host/HostCard.h
++++ b/src/hal/host/HostCard.h
+@@ -26,6 +26,10 @@
+ 				0x800-byte register window that hal/host/HostATA.cpp stands
+ 				a model of the card's task file behind (hal/CardBus.h).
+ 
++				The Link Card (HostLinkCard.h) has no file at all: its
++				model is the card, 1 KB of attribute memory and 1 KB of
++				registers.
++
+ 				A card put in or taken out is a change of the socket's
+ 				pins; the socket (hal/host/HostCardSocket.cpp) is told
+ 				through the proc HostCardSetChangeProc installs, which
+@@ -86,6 +90,11 @@ Boolean		HostCardATAWindow(const volatile void* address, ULong* socket, ULong* o
+ const ULong	kHostCardATAConfigBase	= 0x200;
+ const ULong	kHostCardATAConfigSize	= 0x10;
+ Boolean		HostCardATAAttribute(const volatile void* address, ULong* socket, ULong* offset);
++// A Link Card (HostLinkCard.h: no image file, HostCardInsert's path
++// kHostLinkCardPath): which one's 1 KB of attribute or common memory a
++// host address is in, and the card address there (the window offset ^ 3).
++const ULong	kHostCardTypeLink		= 0x4C;				// (no CISTPL_DEVICE type: the host's own)
++Boolean		HostCardLinkWindow(const volatile void* address, ULong* socket, Boolean* attribute, ULong* cardAddress);
+ // An ATA card's interrupt request (INTRQ, which the card puts on the
+ // socket's Ready/IREQ# pin in its I/O mode): whether it is asserted - set
+ // when a command finishes and when each sector of data is ready or taken,
+diff --git a/src/hal/host/HostCardSocket.cpp b/src/hal/host/HostCardSocket.cpp
+index 0b2a29d7..cb15522b 100644
+--- a/src/hal/host/HostCardSocket.cpp
++++ b/src/hal/host/HostCardSocket.cpp
+@@ -32,6 +32,7 @@
+ 
+ #include "CardSocket.h"
+ #include "HostCard.h"
++#include "HostLinkCard.h"
+ #include "HostInterruptSources.h"
+ #include "UserPhys.h"
+ #include "OSErrors.h"
+@@ -297,7 +298,7 @@ TCardSocket::GetPCPins(void)
+ 	if (HostCardIsInserted(fSocketNumber))
+ 	{
+ 		pins |= kCardCD1 | kCardCD2 | kCardMemBVD1 | kCareMemBVD2 | kCardVS1 | kCardVS2;
+-		if (!HostATAInterrupt(fSocketNumber))
++		if (!HostATAInterrupt(fSocketNumber) && !HostLinkCardInterrupt(fSocketNumber))
+ 			pins |= kCardReadyIREQ;			// (IREQ# low: an ATA card's interrupt)
+ 		if (HostCardIsWriteProtected(fSocketNumber))
+ 			pins |= kCardWPIOIs16;
+@@ -317,7 +318,7 @@ TCardSocket::GetVPCPins(void)
+ 	if (!HostCardIsInserted(fSocketNumber))
+ 		return 0x4 | 0x8;
+ 	ULong pins = 0x10 | 0x20 | 0x1 | 0x2;
+-	if (!HostATAInterrupt(fSocketNumber))
++	if (!HostATAInterrupt(fSocketNumber) && !HostLinkCardInterrupt(fSocketNumber))
+ 		pins |= 0x400;
+ 	if (HostCardIsWriteProtected(fSocketNumber))
+ 		pins |= 0x200;
+diff --git a/src/hal/host/HostLinkCard.cpp b/src/hal/host/HostLinkCard.cpp
+new file mode 100644
+index 00000000..3286779d
+--- /dev/null
++++ b/src/hal/host/HostLinkCard.cpp
+@@ -0,0 +1,324 @@
++/*
++	File:		hal/host/HostLinkCard.cpp
++
++	Contains:	The host's model of the Newton Link Card (HostLinkCard.h,
++				which has the register contract): the registers, and behind
++				them a stand-in for the card's firmware - ECHO, and an HTTP
++				GET made with the host's sockets (plain http, HTTP/1.0, the
++				answer read until the server closes).
++
++				The firmware takes a step each time STATUS is read while it
++				is BUSY (HostSockets.h never waits), so a driver sees a card
++				that is busy for a while, as the real one will be.
++				shortcut: nothing runs between STATUS reads, so a driver that
++				only sleeps on the interrupt would wait for ever; give the
++				model a host interrupt source (HostInterruptSources.h) when
++				one does.
++
++	Written by:	the reconstruction (DEVIATION: a card is hardware)
++*/
++
++#include "HostLinkCard.h"
++#include "HostCard.h"
++#include "HostSockets.h"
++
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++namespace
++{
++	const ULong	kMaxAnswer = 1 << 20;
++
++	// The CIS: this array is what the card's firmware serves, a byte at
++	// each even address of attribute memory.
++	const UByte	kCIS[] =
++	{
++		0x01, 3, 0xD9, 0x08, 0xFF,							// CISTPL_DEVICE: function specific, 250 ns, 1 KB
++		0x15, 23, 4, 1, 'n','e','w','t','o','n','-','h','w',0, 'L','i','n','k',' ','C','a','r','d',0, 0xFF,	// CISTPL_VERS_1
++		0x20, 4, kLinkCardManufacturer & 0xFF, kLinkCardManufacturer >> 8, kLinkCardProduct & 0xFF, kLinkCardProduct >> 8,	// CISTPL_MANFID
++		0x21, 2, 0x06, 0x00,								// CISTPL_FUNCID: a network adapter
++		0x1A, 5, 0x01, 0x01, kLinkCardCOR & 0xFF, kLinkCardCOR >> 8, 0x03,	// CISTPL_CONFIG: last index 1, COR and CSR
++		0x1B, 7, 0xC1, 0x00, 0x21, 0x01, 0x55, 0x04, 0x00,	// CISTPL_CFTABLE_ENTRY: index 1, default, memory, Vcc 5 V, 1 KB at 0
++		0x14, 0,											// CISTPL_NO_LINK
++		0xFF												// CISTPL_END
++	};
++
++	enum { kIdle, kConnecting, kSending, kReceiving };
++
++	struct HostLinkCard
++	{
++		UByte	fCOR;
++		UByte	fStatus;
++		UByte	fIRQ;				// kLinkIRQPending | kLinkIRQEnable
++		ULong	fResult;
++		ULong	fRequestLength;		// LENGTH as written
++		UByte	fRequest[kLinkCardRequestMax + 1];
++		ULong	fRequestCount;		// bytes written to DATA
++		UByte*	fAnswer;			// the whole answer (an HTTP answer with its headers)
++		ULong	fAnswerSize;
++		ULong	fNext;				// the next byte DATA gives
++		ULong	fChunkEnd;			// where the current chunk ends
++		int		fState;
++		int		fSocket;
++		char	fHTTP[kLinkCardRequestMax + 64];	// the request line and headers
++		ULong	fSent;
++	};
++	HostLinkCard	gLinkCards[kHostCardSockets];
++
++	void
++	Reset(HostLinkCard* c)
++	{
++		if (c->fState != kIdle)
++			HostSocketClose(c->fSocket);
++		free(c->fAnswer);
++		memset(c, 0, sizeof(HostLinkCard));
++	}
++
++	// The answer (from `start` on) offered a chunk at a time
++	void
++	Finish(ULong socket, HostLinkCard* c, ULong start, ULong result)
++	{
++		c->fState = kIdle;
++		c->fResult = result;
++		c->fNext = start;
++		c->fChunkEnd = start + kHostLinkCardChunk < c->fAnswerSize ? start + kHostLinkCardChunk : c->fAnswerSize;
++		c->fStatus = (UByte) (kLinkStatusReady | (c->fChunkEnd < c->fAnswerSize ? kLinkStatusMore : 0));
++		c->fIRQ |= kLinkIRQPending;
++		if (c->fIRQ & kLinkIRQEnable)
++			HostCardSocketIREQ(socket);
++	}
++
++	void
++	Fail(ULong socket, HostLinkCard* c, ULong error)
++	{
++		if (c->fState != kIdle)
++			HostSocketClose(c->fSocket);
++		c->fAnswerSize = 0;
++		Finish(socket, c, 0, error);
++		c->fStatus = kLinkStatusError;
++	}
++
++	// HTTP GET begun: http://host[:port][/path]
++	void
++	StartGet(ULong socket, HostLinkCard* c)
++	{
++		char host[kLinkCardRequestMax + 1];
++		unsigned port = 80;
++		const char* url = (const char*) c->fRequest;
++		c->fRequest[c->fRequestLength] = 0;
++		if (strncmp(url, "http://", 7) != 0)
++			return Fail(socket, c, 1);
++		url += 7;
++		size_t n = strcspn(url, ":/");
++		memcpy(host, url, n);
++		host[n] = 0;
++		url += n;
++		if (*url == ':')
++		{
++			port = (unsigned) strtoul(url + 1, nil, 10);
++			url += strcspn(url, "/");
++		}
++		uint32_t address;
++		int count = 0;
++		HostSocketsInit();
++		if (n == 0 || port == 0 || port > 0xFFFF)
++			return Fail(socket, c, 1);
++		if (HostResolveName(host, &address, 1, &count) != kHostSocketOK || count < 1
++		 || HostTCPConnect(address, (uint16_t) port, &c->fSocket) < 0)
++			return Fail(socket, c, 2);
++		snprintf(c->fHTTP, sizeof(c->fHTTP), "GET %s HTTP/1.0\r\nHost: %s\r\nConnection: close\r\n\r\n", *url ? url : "/", host);
++		c->fSent = 0;
++		c->fState = kConnecting;
++	}
++
++	// The firmware's turn (STATUS read while BUSY)
++	void
++	Step(ULong socket, HostLinkCard* c)
++	{
++		size_t count = 0;
++		int r;
++		if (c->fState == kConnecting)
++		{
++			if ((r = HostSocketConnected(c->fSocket)) == kHostSocketWouldBlock)
++				return;
++			if (r != kHostSocketOK)
++				return Fail(socket, c, 2);
++			c->fState = kSending;
++		}
++		if (c->fState == kSending)
++		{
++			size_t length = strlen(c->fHTTP);
++			if (HostSocketSend(c->fSocket, c->fHTTP + c->fSent, length - c->fSent, &count) < 0)
++				return Fail(socket, c, 2);
++			if ((c->fSent += (ULong) count) < length)
++				return;
++			c->fState = kReceiving;
++		}
++		while (c->fState == kReceiving)
++		{
++			UByte buffer[2048];
++			r = HostSocketReceive(c->fSocket, buffer, sizeof(buffer), &count);
++			if (r == kHostSocketWouldBlock)
++				return;
++			if (r == kHostSocketOK && count > 0)
++			{
++				UByte* grown = c->fAnswerSize + count <= kMaxAnswer ? (UByte*) realloc(c->fAnswer, c->fAnswerSize + count) : nil;
++				if (grown == nil)
++					return Fail(socket, c, 4);
++				memcpy(grown + c->fAnswerSize, buffer, count);
++				c->fAnswer = grown;
++				c->fAnswerSize += (ULong) count;
++				continue;
++			}
++			if (r != kHostSocketClosed)
++				return Fail(socket, c, 2);
++			// all of it: "HTTP/1.x NNN ...", the headers, a blank line, the body
++			HostSocketClose(c->fSocket);
++			c->fState = kIdle;
++			ULong body = 0;
++			while (body + 4 <= c->fAnswerSize && memcmp(c->fAnswer + body, "\r\n\r\n", 4) != 0)
++				body++;
++			if (c->fAnswerSize < 12 || memcmp(c->fAnswer, "HTTP/1.", 7) != 0 || body + 4 > c->fAnswerSize)
++				return Fail(socket, c, 3);
++			return Finish(socket, c, body + 4, (ULong) strtoul((const char*) c->fAnswer + 9, nil, 10));
++		}
++	}
++
++	void
++	Command(ULong socket, HostLinkCard* c, UByte command)
++	{
++		if (command == kLinkCommandBegin)
++		{
++			UByte cor = c->fCOR, irq = c->fIRQ;
++			Reset(c);								// (both queues empty, STATUS 0)
++			c->fCOR = cor;
++			c->fIRQ = irq;
++			return;
++		}
++		if (c->fStatus & kLinkStatusBusy)
++			return;									// (busy: not listening)
++		c->fStatus = kLinkStatusBusy;				// taken: exactly BUSY, till Finish or Fail
++		if (command == kLinkCommandNext)
++			return Finish(socket, c, c->fChunkEnd, c->fResult);
++		free(c->fAnswer);							// the last answer's unread bytes go
++		c->fAnswer = nil;
++		c->fAnswerSize = c->fNext = c->fChunkEnd = 0;
++		if (c->fRequestLength > c->fRequestCount)
++			Fail(socket, c, 1);
++		else if (command == kLinkCommandEcho)
++		{
++			if ((c->fAnswer = (UByte*) malloc(c->fRequestLength + 1)) == nil)
++				return Fail(socket, c, 4);
++			memcpy(c->fAnswer, c->fRequest, c->fRequestLength);
++			c->fAnswerSize = c->fRequestLength;
++			Finish(socket, c, 0, 0);
++		}
++		else if (command == kLinkCommandHTTPGet)
++			StartGet(socket, c);
++		else
++			Fail(socket, c, 1);
++	}
++
++	UByte
++	ReadData(HostLinkCard* c)
++	{
++		return c->fNext < c->fChunkEnd ? c->fAnswer[c->fNext++] : 0;
++	}
++
++	void
++	WriteData(HostLinkCard* c, UByte value)
++	{
++		if (c->fRequestCount < kLinkCardRequestMax)
++			c->fRequest[c->fRequestCount++] = value;
++	}
++}
++
++
++const UByte*
++HostLinkCardCIS(ULong* size)
++{
++	static_assert(sizeof(kCIS) <= kLinkCardCISMax, "the CIS and the configuration registers share 1 KB");
++	*size = sizeof(kCIS);
++	return kCIS;
++}
++
++
++void
++HostLinkCardChanged(ULong socket)
++{
++	if (socket < kHostCardSockets)
++		Reset(&gLinkCards[socket]);
++}
++
++
++Boolean
++HostLinkCardInterrupt(ULong socket)
++{
++	return socket < kHostCardSockets && HostCardType(socket) == kHostCardTypeLink
++		&& gLinkCards[socket].fIRQ == (kLinkIRQPending | kLinkIRQEnable);
++}
++
++
++UByte
++HostLinkCardRead(ULong socket, Boolean attribute, ULong address)
++{
++	HostLinkCard* c = &gLinkCards[socket];
++	if (attribute)
++		return address == kLinkCardCOR ? c->fCOR	// (bit 7 while the reset is held)
++			 : address == kLinkCardCSR ? (UByte) ((c->fIRQ & kLinkIRQPending) << 1)
++			 : *((UByte*) HostCardAttributeMemory(socket) + (address ^ 3));		// the CIS
++	if ((address & 1) || address >= kLinkCardRegisters)
++		return 0xFF;								// eight data lines: nothing at an odd address
++	if (address < kLinkCardID + 8)
++		return (UByte) "NLC\1"[(address - kLinkCardID) / 2];
++	if ((c->fCOR & kLinkCORIndex) != 1)
++		return 0;									// not configured: only ID answers
++	switch (address)
++	{
++	case kLinkCardStatus:
++		if (c->fStatus & kLinkStatusBusy)
++			Step(socket, c);
++		return c->fStatus;
++	case kLinkCardIRQ:			return c->fIRQ;
++	case kLinkCardLength:		return (UByte) (c->fChunkEnd - c->fNext);
++	case kLinkCardLength + 2:	return (UByte) ((c->fChunkEnd - c->fNext) >> 8);
++	case kLinkCardData:			return ReadData(c);
++	case kLinkCardResult:		return (UByte) c->fResult;
++	case kLinkCardResult + 2:	return (UByte) (c->fResult >> 8);
++	}
++	return 0;
++}
++
++
++void
++HostLinkCardWrite(ULong socket, Boolean attribute, ULong address, UByte value)
++{
++	HostLinkCard* c = &gLinkCards[socket];
++	if (attribute)
++	{
++		if (address == kLinkCardCOR)
++		{
++			// SRESET is held: the card is reset for as long as it is set, and
++			// the write that clears it configures nothing
++			Boolean held = (c->fCOR & kLinkCORReset) != 0;
++			if (value & kLinkCORReset)
++				Reset(c);
++			c->fCOR = (value & kLinkCORReset) || held ? (UByte) (value & (kLinkCORReset | kLinkCORLevelIREQ)) : value;
++		}
++		return;
++	}
++	if ((c->fCOR & kLinkCORIndex) != 1)
++		return;										// (and nothing at an odd address, or past the registers: no case below)
++	switch (address)
++	{
++	case kLinkCardCommand:		Command(socket, c, value); break;
++	case kLinkCardIRQ:
++		c->fIRQ = (UByte) ((c->fIRQ & kLinkIRQPending & ~value) | (value & kLinkIRQEnable));
++		break;
++	case kLinkCardLength:		c->fRequestLength = (c->fRequestLength & 0xFF00) | value; break;
++	case kLinkCardLength + 2:	c->fRequestLength = (c->fRequestLength & 0x00FF) | ((ULong) value << 8); break;
++	case kLinkCardData:			WriteData(c, value); break;
++	}
++}
++
+diff --git a/src/hal/host/HostLinkCard.h b/src/hal/host/HostLinkCard.h
+new file mode 100644
+index 00000000..4dd9c04d
+--- /dev/null
++++ b/src/hal/host/HostLinkCard.h
+@@ -0,0 +1,138 @@
++/*
++	File:		hal/host/HostLinkCard.h
++
++	Contains:	The Newton Link Card - a PC card that is neither memory nor a
++				disk: a microcontroller with a network behind a small
++				register window (the newton-hw project's RP2354B card) - as
++				the host models it (HostLinkCard.cpp), and THE REGISTER
++				CONTRACT between a Newton driver and the card's firmware.
++				docs/pcmcia/link-card.md says how each fact here was found.
++
++				The card decodes A0-A9 only: 1 KB of attribute memory and
++				1 KB of common memory, each repeating every 1 KB.  All
++				addresses below are CARD addresses (what the card sees on
++				A0-A9); the MessagePad's bus puts card byte a at window
++				offset a ^ 3 (hal/CardBus.h).
++
++				The card has D0-D7 only (an FPGA bus slave), so everything
++				it has is at an EVEN address, in common memory as in
++				attribute memory: whether the host makes a word cycle (both
++				CE1# and CE2#) or a byte cycle (CE1# alone), the even byte
++				is the one on D0-D7.  Register r is at card address 2r.
++				Every access is a byte access: there is no 16-bit data port.
++
++	Attribute memory (even addresses only, as on every 8-bit attribute plane)
++		0x000-0x3EE	the CIS, a byte at each even address: 504 bytes at most
++					(kLinkCardCISMax); CISTPL_DEVICE first, as the ROM's
++					ValidateCIS wants
++		0x3F0		COR, the configuration option register (at 0x3F0 only).
++					Bits 0-5 the configuration index: 1, the registers below
++					answer; 0, as after a reset, only ID does.  Bit 6,
++					LevIREQ, is kept and read back (the interrupt is a
++					level whatever it says).  Bit 7, SRESET, is HELD: while
++					it is set the card is reset (index 0, the interrupt
++					cleared and disabled, both queues empty, STATUS 0) and
++					COR reads 0x80 with bit 6; the write that clears it
++					only lets the card go - the index in that write is not
++					taken, so a driver writes COR once more.  A driver
++					writes 0x41: level interrupts, index 1
++		0x3F2		CSR, the configuration and status register (at 0x3F2
++					only): bit 1 reads 1 while the interrupt is pending
++		0x3F4-0x3FE	read 0: the registers have no aliases
++
++	Common memory: registers at the even addresses 0x00-0x1E.  Every odd
++	address, and everything from 0x20 up, reads 0xFF and ignores writes; an
++	even address below 0x20 that is not named here reads 0.  (The Newton
++	reads card bytes 0-3 before any driver runs - ValidateCIS looking for a
++	mirrored CIS - so nothing there may have a side effect, nor read
++	03 03 01 01: it reads 4E FF 4C FF.)
++		0x00,0x02,0x04,0x06 (r0-r3) R
++					 ID: 'N' 'L' 'C' and the contract's version (1).  It
++					 answers before the card is configured, and reading it
++					 does nothing else
++		0x08 (r4) R	 STATUS: 0x80 BUSY (the card is working), 0x40 READY (a
++					 chunk of the answer is in the data port), 0x02 MORE
++					 (another chunk follows this one), 0x01 ERROR
++		0x08 (r4) W	 COMMAND: 0x01 BEGIN (a new request), 0x02 NEXT (the
++					 next chunk, after MORE), 0x10 ECHO (the answer is the
++					 request), 0x20 HTTP GET (the request is a URL; the
++					 answer is the body, RESULT the HTTP status)
++		0x0A (r5) R	 IRQ: bit 0 pending (set when STATUS goes READY or ERROR)
++		0x0A (r5) W	 IRQ: bit 0 acknowledges (clears pending), bit 7 enables
++					 the READY/IREQ# pin, which is then low while pending
++		0x0C,0x0E (r6,r7) RW
++					 LENGTH, low byte first.  Read: the bytes of the current
++					 chunk still in the data port.  Written after a request's
++					 data and before its command: the request's length
++		0x10 (r8) RW DATA, the data port: one byte for each access, the port
++					 counting on by itself.  Read with nothing left: 0
++		0x18,0x1A (r12,r13) R
++					 RESULT, low byte first: the HTTP status, 0 for ECHO;
++					 with ERROR, 1 bad request, 2 no connection, 3 bad
++					 answer, 4 answer too long
++
++	Until COR's index is 1 only ID answers: the other registers read 0,
++	writes to them are ignored, and a read of DATA takes nothing.
++
++	Commands.  BEGIN is done at once, whatever the card is doing: both
++	queues (the request's bytes, the answer's) are emptied and STATUS is 0 -
++	never BUSY.  (It leaves IRQ as it is.)  Any other command written while
++	STATUS says BUSY is ignored.  A command that is taken makes STATUS
++	exactly BUSY - READY, MORE and ERROR left from the last one are gone -
++	and the answer bytes not yet read are thrown away.
++
++	A request: COMMAND BEGIN; the request's bytes into DATA; LENGTH; the
++	command.  The card answers BUSY until STATUS says READY (LENGTH and
++	RESULT are then good, and the interrupt is pending) or ERROR.  The
++	driver reads LENGTH bytes from DATA and, if MORE, writes NEXT and waits
++	for READY again.  A chunk is 2048 bytes at most (kLinkCardChunkMax; the
++	model's are kHostLinkCardChunk bytes); a request is 1024 at most
++	(kLinkCardRequestMax).
++
++	Written by:	the reconstruction (DEVIATION: a card is hardware)
++*/
++
++#ifndef __HAL_HOSTLINKCARD_H
++#define __HAL_HOSTLINKCARD_H
++
++#ifndef __NEWTON_H
++#include "Newton.h"
++#endif
++
++enum
++{
++	kLinkCardCOR = 0x3F0, kLinkCardCSR = 0x3F2, kLinkCardCISMax = 0x3F0 / 2,
++	kLinkCardManufacturer = 0x4E48,			// 'NH': a placeholder, not an id the PCMCIA assigned
++	kLinkCardProduct = 0x4C43,				// 'LC'
++	kLinkCardWindow = 0x400,				// what the card decodes of each memory
++	kLinkCORIndex = 0x3F, kLinkCORLevelIREQ = 0x40, kLinkCORReset = 0x80,
++
++	// common memory: card addresses, all even; a register's second byte (and
++	// each further byte of ID) is 2 on
++	kLinkCardID = 0x00, kLinkCardStatus = 0x08, kLinkCardCommand = 0x08, kLinkCardIRQ = 0x0A,
++	kLinkCardLength = 0x0C, kLinkCardData = 0x10, kLinkCardResult = 0x18,
++	kLinkCardRegisters = 0x20,				// nothing from here up
++	kLinkCardRequestMax = 1024, kLinkCardChunkMax = 2048,
++
++	kLinkStatusBusy = 0x80, kLinkStatusReady = 0x40, kLinkStatusMore = 0x02, kLinkStatusError = 0x01,
++	kLinkCommandBegin = 0x01, kLinkCommandNext = 0x02, kLinkCommandEcho = 0x10, kLinkCommandHTTPGet = 0x20,
++	kLinkIRQPending = 0x01, kLinkIRQEnable = 0x80
++};
++
++// HostCardInsert's path for the card: there is no image file, the model is
++// the card (`newton --card link:`, HostInsertCard(0, "link:")).
++#define kHostLinkCardPath	"link:"
++const ULong	kHostLinkCardChunk = 256;
++
++// The card's CIS, in its natural order (HostCard.cpp lays it out in the
++// attribute window).
++const UByte*	HostLinkCardCIS(ULong* size);
++// The card put in or taken out: its firmware starts afresh.
++void			HostLinkCardChanged(ULong socket);
++// Whether the card holds READY/IREQ# low.
++Boolean			HostLinkCardInterrupt(ULong socket);
++// A register read or written: a card address in attribute or common memory.
++UByte			HostLinkCardRead(ULong socket, Boolean attribute, ULong address);
++void			HostLinkCardWrite(ULong socket, Boolean attribute, ULong address, UByte value);
++
++#endif	/* __HAL_HOSTLINKCARD_H */
+diff --git a/src/host/CMakeLists.txt b/src/host/CMakeLists.txt
+index 897d88ba..33882fa0 100644
+--- a/src/host/CMakeLists.txt
++++ b/src/host/CMakeLists.txt
+@@ -1926,6 +1926,22 @@ if(Python3_FOUND)
+                              PASS_REGULAR_EXPRESSION "command 20 count 13 address 4.*command 20 count 11 address 17.*command 96.*driver package installed: ok.*removed with no handler for the card: ok.*neither package left: ok.*ata-card: done, 0 failed"
+                              FAIL_REGULAR_EXPRESSION "waited in vain|FAILED")
+     endif()
++    # the Newton Link Card (demo/link-card.ns, docs/pcmcia/link-card.md): a
++    # card that is registers with a computer behind them - the host's model,
++    # hal/host/HostLinkCard.cpp - recognised by its CIS and taken by its
++    # handler, which has it echo a request and fetch a page from
++    # tools/host/httpserve.py through its data port
++    if(Python3_EXECUTABLE)
++        add_test(NAME host.NewtonLinkCard
++                 COMMAND ${Python3_EXECUTABLE} ${CMAKE_SOURCE_DIR}/../tools/host/httpserve.py
++                         --dir ${CMAKE_CURRENT_SOURCE_DIR}/demo/www --port 0 --
++                         $<TARGET_FILE:newton> --headless 120
++                         --script ${CMAKE_CURRENT_SOURCE_DIR}/demo/link-card.ns
++                 WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
++        set_tests_properties(host.NewtonLinkCard PROPERTIES TIMEOUT 180
++                             PASS_REGULAR_EXPRESSION "the card's CIS read: ok.*the card's handler has it: ok.*the card's echo: ok.*GET story.txt: status 200, [0-9]+ bytes in 2 chunks.*the page fetched through the card: ok.*a page that is not there: ok.*a connection refused is the card's error: ok.*the card pulled out: ok.*link-card: done, 0 failed"
++                             FAIL_REGULAR_EXPRESSION "waited in vain|FAILED")
++    endif()
+     # Kallisys's ATA Support installed as a user would (demo/ata-support.ns):
+     # the installer's native code on armcpu (Gestalt, the decompression),
+     # its dialogs answered, the driver package stored on the internal
+diff --git a/src/host/HostCards.cpp b/src/host/HostCards.cpp
+index 6911833d..4c810f5d 100644
+--- a/src/host/HostCards.cpp
++++ b/src/host/HostCards.cpp
+@@ -10,11 +10,15 @@
+ 
+ #include "HostCards.h"
+ #include "HostCard.h"
++#include "HostLinkCard.h"
++#include "LinkCard.h"
+ #include "Frames.h"
+ #include "ObjectHeap.h"
+ #include "Interpreter.h"
+ #include "OSErrors.h"
+ 
++#include <string.h>
++
+ 
+ static void
+ PathOf(RefArg path, char* buffer, size_t size)
+@@ -64,6 +68,54 @@ FHostRemoveCard(RefArg /*rcvr*/, RefArg socket)
+ }
+ 
+ 
++// LinkCardSend(socket, command, text): a request to the Link Card in
++// the socket (pcmcia/LinkCard.h) - 'echo or 'get, the text's characters as
++// bytes (a URL for 'get).
++// ==> nil, or the error.
++static Ref
++FLinkCardSend(RefArg /*rcvr*/, RefArg socket, RefArg command, RefArg text)
++{
++	char request[kLinkCardRequestMax + 2];
++	PathOf(text, request, sizeof(request));
++	NewtonErr err = LinkCardSend(RINT(socket), EQ(command, RefVar(Intern((char*) "get"))) ? kLinkCommandHTTPGet : kLinkCommandEcho,
++								 (const UByte*) request, (ULong) strlen(request));
++	return err == noErr ? NILREF : MAKEINT(err);
++}
++
++
++// LinkCardStatus(socket) ==> {busy, ready, more, error, result, interrupts},
++// nil with no Link Card there.  (Asking is what gives the model's firmware
++// its turn.)
++static Ref
++FLinkCardStatus(RefArg /*rcvr*/, RefArg socket)
++{
++	ULong status, result, interrupts;
++	if (!LinkCardStatus(RINT(socket), &status, &result, &interrupts))
++		return NILREF;
++	RefVar frame(AllocateFrame());
++	SetFrameSlot(frame, RefVar(Intern((char*) "busy")), RefVar((status & kLinkStatusBusy) ? TRUEREF : NILREF));
++	SetFrameSlot(frame, RefVar(Intern((char*) "ready")), RefVar((status & kLinkStatusReady) ? TRUEREF : NILREF));
++	SetFrameSlot(frame, RefVar(Intern((char*) "more")), RefVar((status & kLinkStatusMore) ? TRUEREF : NILREF));
++	SetFrameSlot(frame, RefVar(Intern((char*) "error")), RefVar((status & kLinkStatusError) ? TRUEREF : NILREF));
++	SetFrameSlot(frame, RefVar(Intern((char*) "result")), RefVar(MAKEINT(result)));
++	SetFrameSlot(frame, RefVar(Intern((char*) "interrupts")), RefVar(MAKEINT(interrupts)));
++	return frame;
++}
++
++
++// LinkCardReceive(socket) ==> the current chunk of the answer, a
++// binary (the next one asked for, if there is one: wait for ready again).
++static Ref
++FLinkCardReceive(RefArg /*rcvr*/, RefArg socket)
++{
++	UByte chunk[4096];
++	ULong length = LinkCardReceive(RINT(socket), chunk, sizeof(chunk));
++	RefVar data(AllocateBinary(RefVar(Intern((char*) "data")), length));
++	memcpy(BinaryData(data), chunk, length);
++	return data;
++}
++
++
+ void
+ HostRegisterCardFunctions(void)
+ {
+@@ -71,4 +123,7 @@ HostRegisterCardFunctions(void)
+ 	SetFrameSlot(functions, RefVar(Intern((char*) "HostCreateCard")), RefVar(MakeCFunction((void*) FHostCreateCard, 2, nil)));
+ 	SetFrameSlot(functions, RefVar(Intern((char*) "HostInsertCard")), RefVar(MakeCFunction((void*) FHostInsertCard, 2, nil)));
+ 	SetFrameSlot(functions, RefVar(Intern((char*) "HostRemoveCard")), RefVar(MakeCFunction((void*) FHostRemoveCard, 1, nil)));
++	SetFrameSlot(functions, RefVar(Intern((char*) "LinkCardSend")), RefVar(MakeCFunction((void*) FLinkCardSend, 3, nil)));
++	SetFrameSlot(functions, RefVar(Intern((char*) "LinkCardStatus")), RefVar(MakeCFunction((void*) FLinkCardStatus, 1, nil)));
++	SetFrameSlot(functions, RefVar(Intern((char*) "LinkCardReceive")), RefVar(MakeCFunction((void*) FLinkCardReceive, 1, nil)));
+ }
+diff --git a/src/host/HostCards.h b/src/host/HostCards.h
+index b319d0c7..d5f052c6 100644
+--- a/src/host/HostCards.h
++++ b/src/host/HostCards.h
+@@ -3,7 +3,9 @@
+ 
+ 	Contains:	The host's card functions for scripts (HostCards.cpp):
+ 				HostCreateCard(path, megabytes), HostInsertCard(socket,
+-				path), HostRemoveCard(socket).
++				path), HostRemoveCard(socket); and the Link Card's driver
++				(pcmcia/LinkCard.h): LinkCardSend(socket, 'echo|'get,
++				text), LinkCardStatus(socket), LinkCardReceive(socket).
+ */
+ 
+ #ifndef __HOSTCARDS_H
+diff --git a/src/host/HostStores.cpp b/src/host/HostStores.cpp
+index 6ba4988f..fa001672 100644
+--- a/src/host/HostStores.cpp
++++ b/src/host/HostStores.cpp
+@@ -15,6 +15,7 @@
+ #include "host/HostStore.h"
+ #include "PSSManager.h"
+ #include "CardServer.h"
++#include "LinkCard.h"
+ #include "HostFlash.h"
+ #include "ObjectHeap.h"
+ #include "Frames.h"
+@@ -122,6 +123,8 @@ HostMountStores(void)
+ 			NewtonErr cardErr = InitCardServices();
+ 			if (cardErr != noErr)
+ 				fprintf(stderr, "[host] the card server would not start (%ld)\n", (long) cardErr);
++			else
++				LinkCardInstall();		// the Link Card's handler (pcmcia/LinkCard.h): a driver package's, on a Newton
+ 		}
+ 		InitQueries();
+ 
+diff --git a/src/host/demo/link-card.ns b/src/host/demo/link-card.ns
+new file mode 100644
+index 00000000..9d6c9a68
+--- /dev/null
++++ b/src/host/demo/link-card.ns
+@@ -0,0 +1,105 @@
++// The Newton Link Card (docs/pcmcia/link-card.md): a PC card that is
++// neither memory nor a disk - a small register window with a computer and
++// a network behind it (hal/host/HostLinkCard.h has the register contract,
++// HostLinkCard.cpp the host's model of the card).  The card goes in socket
++// 0; the card server reads its CIS and the card's handler
++// (pcmcia/LinkCard.h) takes it; the driver then has the card echo a
++// request through its data port (a byte at a time: the card has eight data
++// lines) and fetch a URL from the host's web server (tools/host/httpserve.py over demo/www), the
++// body coming back a chunk at a time, each announced by the card's
++// interrupt; a connection nobody answers is the card's error; the card is
++// pulled out.
++//
++//   python tools/host/httpserve.py --dir src/host/demo/www --port 0 -- \
++//       build/host/host/newton --headless 120 --script src/host/demo/link-card.ns
++
++HostInclude("common.ns");			// waitFor, walkSetup
++HostInclude("walkhelpers.ns");		// wtCheck, the steps
++
++wtName := "link-card";
++lcBase := "http://127.0.0.1:" & HostGetEnv("NEWTON_HTTP_PORT") & "/";
++lcSocketInfo := func() begin
++	local found := nil;
++	foreach s in GetCardInfo().socketInfos do if s.socketNumber = 0 then found := s;
++	found
++end;
++
++// A request made of the card and its whole answer gathered:
++// andThen(the answer's bytes as a string, the last status, the chunks)
++lcExchange := func(command, text, andThen) begin
++	local answer := "";
++	local chunks := 0;
++	local first := LinkCardStatus(0).interrupts;
++	local before := first;
++	local next;
++	next := func() call waitFor with ("link-card: the card ready", func() begin
++			local s := LinkCardStatus(0);
++			s and not s.busy and (s.error or s.ready) and s.interrupts > before
++		end, func() begin
++			local s := LinkCardStatus(0);
++			local chunk := LinkCardReceive(0);
++			for i := 0 to Length(chunk) - 1 do answer := answer & Chr(ExtractByte(chunk, i));
++			chunks := chunks + 1;
++			before := s.interrupts;
++			if s.more then call next with ()
++			else begin
++				if LinkCardStatus(0).interrupts - first <> chunks then
++					call wtCheck with ("an interrupt for each chunk", nil, "(" & LinkCardStatus(0).interrupts - first & " for " & chunks & ")");
++				call andThen with (answer, s, chunks);
++			end;
++		end, 30);
++	LinkCardSend(0, command, text);
++	call next with ();
++end;
++
++lcGetStep := func(done)
++	call lcExchange with ('get, lcBase & "story.txt", func(answer, status, chunks) begin
++		Print("link-card: GET story.txt: status " & status.result & ", " & StrLen(answer) & " bytes in " & chunks & " chunks");
++		call wtCheck with ("the page fetched through the card", status.result = 200 and StrLen(answer) > 256
++			and BeginsWith(answer, "The Host Story") and StrPos(answer, "The end.", StrLen(answer) - 12) and chunks = 2,
++			"(" & status.result & ", " & StrLen(answer) & " bytes, " & chunks & " chunks)");
++		call done with ();
++	end);
++
++lcEchoStep := func(done) begin
++	local text := "Hello from the Newton, an odd number of bytes";		// 45
++	call lcExchange with ('echo, text, func(answer, status, chunks) begin
++		call wtCheck with ("the card's echo", StrEqual(answer, text) and status.result = 0 and not status.error, "(got \"" & answer & "\")");
++		call done with ();
++	end);
++end;
++
++wtSteps := [
++	func(done) begin
++		Print({inserted: HostInsertCard(0, "link:") = nil});
++		call waitFor with ("link-card: the card recognised", func() LinkCardStatus(0) and call lcSocketInfo with (), func() begin
++				local info := call lcSocketInfo with ();
++				Print(info);
++				call wtCheck with ("the card's CIS read", info and StrEqual(info.cisManufacturerName, "newton-hw")
++					and StrEqual(info.cisProductName, "Link Card") and info.cisManufacturerId = 0x4E48, "(not as the card says)");
++				call wtCheck with ("the card's handler has it", info and SetContains(info.cardTypes, 'link) and LinkCardStatus(0), "(no 'link device)");
++				call done with ();
++			end, 60);
++	end,
++	lcEchoStep,
++	lcGetStep,
++	func(done)
++		call lcExchange with ('get, lcBase & "no-such-page", func(answer, status, chunks) begin
++			call wtCheck with ("a page that is not there", status.result = 404 and not status.error, "(" & status.result & ")");
++			call done with ();
++		end),
++	func(done)
++		call lcExchange with ('get, "http://127.0.0.1:1/", func(answer, status, chunks) begin
++			call wtCheck with ("a connection refused is the card's error", status.error and status.result = 2 and StrLen(answer) = 0, "(" & status.result & ")");
++			call done with ();
++		end),
++	func(done) begin
++		HostRemoveCard(0);
++		call waitFor with ("link-card: the card gone", func() not LinkCardStatus(0), func() begin
++				call wtCheck with ("the card pulled out", not LinkCardStatus(0) and not call lcSocketInfo with (), "(still there)");
++				Print("link-card: done, " & wtFailures & " failed");
++				HostQuit();
++			end, 30);
++	end];
++
++call walkSetup with ([2, 0, 45, 34, 14, 37], wtNext);		// "Daniel"
+diff --git a/src/host/newton.cpp b/src/host/newton.cpp
+index da8d83f0..f5f254dc 100644
+--- a/src/host/newton.cpp
++++ b/src/host/newton.cpp
+@@ -107,7 +107,8 @@
+ 	made when there is none.  The card server finds it and the machine
+ 	mounts its store (a blank one is formatted when the user says so); a
+ 	script can take it out and put it back (HostRemoveCard,
+-	HostInsertCard - src/host/demo/card.ns).
++	HostInsertCard - src/host/demo/card.ns).  `--card link:` is no file but
++	the Newton Link Card (docs/pcmcia/link-card.md).
+ 
+ 	--tcp-echo runs a TCP echo server on 127.0.0.1 at the port, for a
+ 	script's endpoint to talk to (comms/host/HostEchoServer.h,
+@@ -1302,6 +1303,8 @@ main(int argc, char** argv)
+ 			FILE* exists = fopen(card, "rb");
+ 			if (exists != nil)
+ 				fclose(exists);
++			else if (strcmp(card, "link:") == 0)
++				;										// the Link Card: no file (hal/host/HostLinkCard.h)
+ 			else if (HostCardCreate(card, 4, "Host card") == noErr)
+ 				fprintf(stderr, "[host] %s: a new 4 MB flash card\n", card);
+ 			if (HostCardInsert(0, card) != noErr)
+diff --git a/src/pcmcia/CMakeLists.txt b/src/pcmcia/CMakeLists.txt
+index c508bbf7..28bdbb6a 100644
+--- a/src/pcmcia/CMakeLists.txt
++++ b/src/pcmcia/CMakeLists.txt
+@@ -22,6 +22,7 @@ add_library(pcmcia STATIC
+     CHMemModem.cpp
+     ATASimple.cpp
+     CardATALoader.cpp
++    LinkCard.cpp
+ )
+ target_link_libraries(pcmcia PUBLIC newton_config frames package_manager hal_host_card flash alert)
+ target_include_directories(pcmcia PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+diff --git a/src/pcmcia/LinkCard.cpp b/src/pcmcia/LinkCard.cpp
+new file mode 100644
+index 00000000..28bde4e9
+--- /dev/null
++++ b/src/pcmcia/LinkCard.cpp
+@@ -0,0 +1,210 @@
++/*
++	File:		pcmcia/LinkCard.cpp
++
++	Contains:	The Newton Link Card's handler and driver (LinkCard.h).
++
++	Written by:	the reconstruction (DEVIATION: no ROM counterpart)
++*/
++
++#include "LinkCard.h"
++#include "HostLinkCard.h"		// the register contract
++#include "CardBus.h"
++#include "CardSocket.h"
++#include "CardPCMCIA.h"
++#include "CardPower.h"
++#include "CardServer.h"
++#include "OSErrors.h"
++
++#include <string.h>
++
++// shortcut: the driver finds the active handler here, in whatever task it
++// is called from (the host's tasks share their memory); on a Newton the
++// handler's device would be reached through GetDeviceInfo's driver pointer
++// or a port.
++static TLinkCardHandler*	gLinkCards[kMaxCardSockets];
++
++// (a register's card address - even: the card has D0-D7 only, and every
++// access is a byte's)
++static inline volatile UByte*	Register(TLinkCardHandler* h, ULong r)	{ return h->fRegisters + (r ^ 3); }
++
++
++PROTOCOL_IMPL_SOURCE_MACRO(TLinkCardHandler)
++PROTOCOL_CLASSINFO(TLinkCardHandler, "TCardHandler", "", 0, 0, nil)
++
++
++TLinkCardHandler*
++TLinkCardHandler::New(void)
++{
++	fSocket = nil;
++	fRemovable = false;
++	return this;
++}
++
++
++void
++TLinkCardHandler::Delete(void)
++{
++	RemoveServices();
++}
++
++
++// The card's IREQ: counted and acknowledged (interrupt level).
++static NewtonErr
++LinkCardInterrupt(void* object, TCardSocket* /*socket*/)
++{
++	TLinkCardHandler* h = (TLinkCardHandler*) object;
++	h->fInterrupts++;
++	CardBusWriteByte(Register(h, kLinkCardIRQ), kLinkIRQEnable | kLinkIRQPending);
++	return noErr;
++}
++
++
++NewtonErr
++TLinkCardHandler::RecognizeCard(TCardSocket* /*socket*/, TCardPCMCIA* card)
++{
++	return card->fManufactureId == kLinkCardManufacturer && card->fManufactureIdInfo == kLinkCardProduct
++		&& card->fNumOfConfigEntry != 0 ? noErr : kError_Unrecognized_Card;
++}
++
++
++// The card's supply held on (the card server lets an idle socket's go, and
++// the card is a computer that would start again), its configuration chosen,
++// its ID checked, its interrupt taken.
++NewtonErr
++TLinkCardHandler::InstallServices(TCardSocket* socket, TCardPCMCIA* card, ULong configNumber)
++{
++	TCardConfiguration* config = card->GetCardConfiguration(configNumber);
++	if (config == nil)
++		return kError_Unrecognized_Card;
++	VccOn((int) socket->SocketNumber(), false);
++	fSocket = socket;
++	fInterrupts = 0;
++	fConfig = (UByte*) socket->AttributeMemBaseAddr() + card->fRegisterBaseAddress;
++	fRegisters = (UByte*) socket->CommonMemBaseAddr() + config->fMemAddresses[0];
++	fConfigIndex = (UByte) (kLinkCORLevelIREQ | config->fConfigurationNumber);		// 0x41
++	CardBusWriteByte(fConfig + 3, fConfigIndex);
++	static const char kID[] = "NLC\1";
++	for (ULong i = 0; i < 4; i++)
++		if (CardBusReadByte(Register(this, kLinkCardID + 2 * i)) != (UByte) kID[i])
++		{
++			RemoveServices();
++			return kError_Unrecognized_Card;
++		}
++	socket->RegisterSocketInterrupt(kSocketCardIREQInt, LinkCardInterrupt, this);
++	socket->EnableSocketInterrupt(kSocketCardIREQInt);
++	CardBusWriteByte(Register(this, kLinkCardIRQ), kLinkIRQEnable | kLinkIRQPending);
++	gLinkCards[socket->SocketNumber()] = this;
++	return noErr;
++}
++
++
++NewtonErr
++TLinkCardHandler::RemoveServices(void)
++{
++	if (fSocket != nil)
++	{
++		gLinkCards[fSocket->SocketNumber()] = nil;
++		fSocket->DeregisterSocketInterrupt(kSocketCardIREQInt);
++		VccOff((int) fSocket->SocketNumber());
++		fSocket = nil;
++	}
++	return noErr;
++}
++
++
++// After a sleep the card has had no power (TCardServer::DoSysEventPowerOff):
++// it is configured again.
++// shortcut: no wait for the card to be READY first, which a card that
++// boots a microcontroller will need - add it with the real card's timing.
++NewtonErr
++TLinkCardHandler::ResumeServices(TCardSocket*, TCardPCMCIA*, ULong)
++{
++	if (fSocket != nil)
++	{
++		CardBusWriteByte(fConfig + 3, fConfigIndex);
++		CardBusWriteByte(Register(this, kLinkCardIRQ), kLinkIRQEnable | kLinkIRQPending);
++	}
++	return noErr;
++}
++
++
++NewtonErr	TLinkCardHandler::ParseUnrecognizedCard(TCardSocket*, TCardPCMCIA*)	{ return kError_Unrecognized_Card; }
++NewtonErr	TLinkCardHandler::SuspendServices(void)								{ return noErr; }
++NewtonErr	TLinkCardHandler::EmergencyShutdown(void)							{ return noErr; }
++NewtonErr	TLinkCardHandler::FormatCIS(TCardSocket*, TCardPCMCIA*)				{ return kError_Call_Not_Implemented; }
++char*		TLinkCardHandler::CardIdString(TCardPCMCIA* card)					{ return card->fProductName != nil ? card->fProductName : (char*) ""; }
++ULong		TLinkCardHandler::CardStatus(void)									{ return 3; }		// there, both batteries good
++ULong		TLinkCardHandler::GetNumberOfDevice(void)							{ return 1; }
++void		TLinkCardHandler::SetCardServerPort(TObjectId)						{ }
++void		TLinkCardHandler::SetRemovableHandler(Boolean removable)			{ fRemovable = removable; }
++Boolean		TLinkCardHandler::GetRemovableHandler(void)							{ return fRemovable; }
++long		TLinkCardHandler::CardSpecific(ULong, void*, ULong)					{ return kError_Call_Not_Implemented; }
++
++
++// One device, of a type no store is made for: the application hears of a
++// 'link' card (and the card server's 'card' event carries no other card's
++// device - it sends what its message last held when a handler has none).
++void
++TLinkCardHandler::GetDeviceInfo(ULong /*deviceNumber*/, ULong* cardType, TObjectId* cardPhys, void** cardDriverInfo, ULong* deviceOffset, ULong* deviceSize)
++{
++	*cardType = 'link';
++	*cardPhys = 0;
++	*cardDriverInfo = nil;
++	*deviceOffset = 0;
++	*deviceSize = kLinkCardWindow;
++}
++
++
++void
++LinkCardInstall(void)
++{
++	TLinkCardHandler::ClassInfo()->Register();
++	for (ULong socket = 0; socket < gNumberOfHWSockets; socket++)
++		gCardServer->AddCardHandler(socket, TLinkCardHandler::ClassInfo());
++}
++
++
++NewtonErr
++LinkCardSend(ULong socket, UByte command, const UByte* request, ULong size)
++{
++	TLinkCardHandler* h = socket < kMaxCardSockets ? gLinkCards[socket] : nil;
++	if (h == nil || size > kLinkCardRequestMax)
++		return kError_Bad_Parameters;
++	CardBusWriteByte(Register(h, kLinkCardCommand), kLinkCommandBegin);
++	for (ULong i = 0; i < size; i++)
++		CardBusWriteByte(Register(h, kLinkCardData), request[i]);
++	CardBusWriteByte(Register(h, kLinkCardLength), (UByte) size);
++	CardBusWriteByte(Register(h, kLinkCardLength + 2), (UByte) (size >> 8));
++	CardBusWriteByte(Register(h, kLinkCardCommand), command);
++	return noErr;
++}
++
++
++Boolean
++LinkCardStatus(ULong socket, ULong* status, ULong* result, ULong* interrupts)
++{
++	TLinkCardHandler* h = socket < kMaxCardSockets ? gLinkCards[socket] : nil;
++	if (h == nil)
++		return false;
++	*status = CardBusReadByte(Register(h, kLinkCardStatus));
++	*result = CardBusReadByte(Register(h, kLinkCardResult)) | ((ULong) CardBusReadByte(Register(h, kLinkCardResult + 2)) << 8);
++	*interrupts = h->fInterrupts;
++	return true;
++}
++
++
++ULong
++LinkCardReceive(ULong socket, UByte* buffer, ULong size)
++{
++	TLinkCardHandler* h = socket < kMaxCardSockets ? gLinkCards[socket] : nil;
++	if (h == nil || (CardBusReadByte(Register(h, kLinkCardStatus)) & kLinkStatusReady) == 0)
++		return 0;
++	ULong length = CardBusReadByte(Register(h, kLinkCardLength)) | ((ULong) CardBusReadByte(Register(h, kLinkCardLength + 2)) << 8);
++	if (length > size)
++		length = size;
++	for (ULong i = 0; i < length; i++)
++		buffer[i] = CardBusReadByte(Register(h, kLinkCardData));
++	if (CardBusReadByte(Register(h, kLinkCardStatus)) & kLinkStatusMore)
++		CardBusWriteByte(Register(h, kLinkCardCommand), kLinkCommandNext);
++	return length;
++}
+diff --git a/src/pcmcia/LinkCard.h b/src/pcmcia/LinkCard.h
+new file mode 100644
+index 00000000..d89952bc
+--- /dev/null
++++ b/src/pcmcia/LinkCard.h
+@@ -0,0 +1,73 @@
++/*
++	File:		pcmcia/LinkCard.h
++
++	Contains:	The Newton side of the Newton Link Card (the register
++				contract: hal/host/HostLinkCard.h; docs/pcmcia/link-card.md):
++				TLinkCardHandler, the card handler that takes the card - by
++				its CISTPL_MANFID - writes its configuration option register
++				and keeps its supply on, and the driver's three calls, which
++				talk to the card's registers through hal/CardBus.h's byte
++				accesses and nothing else.
++
++	Written by:	the reconstruction (DEVIATION: no ROM counterpart.  On a
++				Newton this is a driver package's card handler part - ARM
++				code - which the card server takes through its 'cdhl part
++				handler, CardPartHandler.h; the host registers this one
++				itself, LinkCardInstall)
++*/
++
++#ifndef __LINKCARD_H
++#define __LINKCARD_H
++
++#ifndef __CARDHANDLER_H
++#include "CardHandler.h"
++#endif
++
++PROTOCOL TLinkCardHandler : public TCardHandler
++{
++public:
++	PROTOCOL_IMPL_HEADER_MACRO(TLinkCardHandler);
++
++	TLinkCardHandler*	New(void);
++	void			Delete(void);
++
++	NewtonErr		RecognizeCard(TCardSocket* socket, TCardPCMCIA* card);
++	NewtonErr		ParseUnrecognizedCard(TCardSocket* socket, TCardPCMCIA* card);
++	NewtonErr		InstallServices(TCardSocket* socket, TCardPCMCIA* card, ULong configNumber);
++	NewtonErr		RemoveServices(void);
++	NewtonErr		SuspendServices(void);
++	NewtonErr		ResumeServices(TCardSocket* socket, TCardPCMCIA* card, ULong configNumber);
++	NewtonErr		EmergencyShutdown(void);
++	NewtonErr		FormatCIS(TCardSocket* socket, TCardPCMCIA* card);
++	char*			CardIdString(TCardPCMCIA* card);
++	ULong			CardStatus(void);
++	ULong			GetNumberOfDevice(void);
++	void			GetDeviceInfo(ULong deviceNumber, ULong* cardType, TObjectId* cardPhys, void** cardDriverInfo, ULong* deviceOffset, ULong* deviceSize);
++	void			SetCardServerPort(TObjectId port);
++	void			SetRemovableHandler(Boolean removable);
++	Boolean			GetRemovableHandler(void);
++	long			CardSpecific(ULong selector, void* ptr, ULong something);
++
++	TCardSocket*	fSocket;
++	UByte*			fConfig;		// the configuration registers (attribute memory)
++	UByte*			fRegisters;		// the register window (common memory)
++	ULong			fInterrupts;	// IREQ interrupts taken
++	UByte			fConfigIndex;	// what the configuration option register is given (LevIREQ and the index)
++	Boolean			fRemovable;
++};
++
++// The handler registered and added to every socket (after InitCardServices).
++void		LinkCardInstall(void);
++
++// A request sent to the card in a socket: the bytes through the data port
++// (a byte at a time: the card has no other), their length, the command.
++// ==> kError_Bad_Parameters with no Link Card there, or more than 1 KB.
++NewtonErr	LinkCardSend(ULong socket, UByte command, const UByte* request, ULong size);
++// STATUS, RESULT and the interrupts taken so far.  ==> false with no card.
++Boolean		LinkCardStatus(ULong socket, ULong* status, ULong* result, ULong* interrupts);
++// The current chunk of the answer read (at most `size` bytes of it) and,
++// if the card has MORE, the next one asked for (wait for READY again).
++// ==> the number of bytes.
++ULong		LinkCardReceive(ULong socket, UByte* buffer, ULong size);
++
++#endif	/* __LINKCARD_H */

@@ -1,0 +1,1024 @@
+{
+  "configured": true,
+  "data": {
+    "orderTotalWeight": 60,
+    "priceWithoutFreight": 33.9,
+    "pcbCostInfo": {
+      "chargeWeight": 178.5,
+      "weight": 0.06,
+      "totalFee": 33.9,
+      "projectFee": 25,
+      "spellFee": 0,
+      "adornPutFee": 5.2,
+      "stencilFee": 3.7,
+      "testsFee": 0,
+      "fillFee": 0,
+      "achieveFee": 0,
+      "charFontColor": 0,
+      "halfHoleFee": 0,
+      "bigBoardFee": 0,
+      "cuprumThicknessFee": 0,
+      "insideCuprumThicknessFee": 0,
+      "rimCutFee": 0,
+      "specialProcessMoney": 0,
+      "noCodeMoney": 0,
+      "stackupMoney": 0,
+      "gradeMoney": 0,
+      "viaCoveringMoney": 0,
+      "goldThicknessMoney": 0,
+      "edgeGrindingMoney": 0,
+      "dummyMoney": 33.9,
+      "largeAreaImmersionGoldMoney": 0,
+      "multipleAchieveMoney": 0,
+      "spellAchieveMoney": 0,
+      "complexTechnicsSizeMoney": 0,
+      "specialMoney": 0,
+      "specialFlag": false,
+      "originStencilMoney": null
+    },
+    "originPcbCostInfo": {
+      "chargeWeight": 178.5,
+      "weight": 0.06,
+      "totalFee": 33.9,
+      "projectFee": 25,
+      "spellFee": 0,
+      "adornPutFee": 5.2,
+      "stencilFee": 3.7,
+      "testsFee": 0,
+      "fillFee": 0,
+      "achieveFee": 0,
+      "charFontColor": 0,
+      "halfHoleFee": 0,
+      "bigBoardFee": 0,
+      "cuprumThicknessFee": 0,
+      "insideCuprumThicknessFee": 0,
+      "rimCutFee": 0,
+      "specialProcessMoney": 0,
+      "noCodeMoney": 0,
+      "stackupMoney": 0,
+      "gradeMoney": 0,
+      "viaCoveringMoney": 0,
+      "goldThicknessMoney": 0,
+      "edgeGrindingMoney": 0,
+      "dummyMoney": 33.9,
+      "largeAreaImmersionGoldMoney": 0,
+      "multipleAchieveMoney": 0,
+      "spellAchieveMoney": 0,
+      "complexTechnicsSizeMoney": 0,
+      "specialMoney": 0,
+      "specialFlag": false,
+      "originStencilMoney": null
+    },
+    "smtStencilCostInfo": null,
+    "shipList": [
+      {
+        "options": "HKTHZXR-RMB",
+        "showOptions": "Global Standard Direct Line",
+        "cost": "7.5500",
+        "day": "8-10 business days",
+        "tariffMoney": 0
+      },
+      {
+        "options": "UPS Express Saver DDP",
+        "showOptions": "UPS Express Saver(DDP)",
+        "cost": "28.0800",
+        "day": "2-4 business days",
+        "tariffMoney": 16.31
+      },
+      {
+        "options": "DHL Express DDP",
+        "showOptions": "DHL Express (DDP)",
+        "cost": "33.7200",
+        "day": "2-4 business days",
+        "tariffMoney": 19.39
+      },
+      {
+        "options": "FedEx Express DDP",
+        "showOptions": "FedEx Express （DDP)",
+        "cost": "34.3100",
+        "day": "3-5 business days",
+        "tariffMoney": 29.61
+      },
+      {
+        "options": "CADHL",
+        "showOptions": "My DHL Account",
+        "cost": "2.0000",
+        "day": null,
+        "tariffMoney": 0
+      },
+      {
+        "options": "CAUPS",
+        "showOptions": "My UPS Account",
+        "cost": "2.0000",
+        "day": null,
+        "tariffMoney": 0
+      },
+      {
+        "options": "CAFedEx",
+        "showOptions": "My FedEx Account",
+        "cost": "2.0000",
+        "day": null,
+        "tariffMoney": 0
+      }
+    ],
+    "achieveDateList": [
+      {
+        "achieveName": "3-4 days",
+        "achieveDate": "72",
+        "achieveChecked": "checked",
+        "achievePrice": 0
+      },
+      {
+        "achieveName": "3 days",
+        "achieveDate": "70",
+        "achieveChecked": "",
+        "achievePrice": 0
+      },
+      {
+        "achieveName": "2-3 days",
+        "achieveDate": "48",
+        "achieveChecked": "",
+        "achievePrice": 66.2
+      }
+    ],
+    "serviceConfigInfoList": [
+      {
+        "serviceConfigCode": "mvhc",
+        "serviceConfigShow": "Min via hole size/diameter",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "0.2/0.45mm↑",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.2/0.4mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.3mm/(0.4/0.45mm)",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "0.25mm/(0.35/0.4mm)",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.2mm/(0.3/0.35mm)",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.15mm/(0.25/0.3mm)",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.1mm/(0.2/0.25mm)",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "OR_BR",
+        "serviceConfigShow": "order_plate_brand",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "KB",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "生益",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "台湾南亚",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "WT_GR",
+        "serviceConfigShow": "Grounding",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "No",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "BVH",
+        "serviceConfigShow": "Blind Slots",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "STACKUP",
+        "serviceConfigShow": "Stackup Type",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Bonded",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Unbonded",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "IM_TR",
+        "serviceConfigShow": "Impedance Control",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No requirement",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "±10% (±5Ω if value≤50Ω)",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "VAPG",
+        "serviceConfigShow": "Via Plating Method",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Not Specified",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Conductive Adhesive",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Horizontal Electroless Copper Plating",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "PTH",
+        "serviceConfigShow": "Press-Fit Hole",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes (Tolerance +/-0.05mm)",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "4WKT",
+        "serviceConfigShow": "4-Wire Kelvin Test",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "FT155",
+        "serviceConfigShow": "Material Type",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "FR4-Standard TG 135-140",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "FR-4 TG140",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "FR-4 TG150",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "FR-4 TG155",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "FR-4 TG170",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "OT",
+        "serviceConfigShow": "Outline Tolerance",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "±0.1mm",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "±0.05mm",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "PPBP",
+        "serviceConfigShow": "Paper between PCBs",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "AQ",
+        "serviceConfigShow": "Appearance Quality",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "IPC Class 2 Standard",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Superb Quality",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "CPF",
+        "serviceConfigShow": "Confirm Production file",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "CS",
+        "serviceConfigShow": "Direct Heatsink",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Direct Heatsink",
+            "defaultOption": true
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "TH_CO",
+        "serviceConfigShow": "Thermal Conductivity",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "1W",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "380W",
+            "defaultOption": true
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "BR_VO",
+        "serviceConfigShow": "Breakdown Voltage",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "3000V",
+            "defaultOption": true
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "SI_TE",
+        "serviceConfigShow": "Silkscreen Technology",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "High-precision Printing Silkscreen",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Ink-jet Printing Silkscreen",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "EasyEDA multi-color silkscreen",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "High-definition Exposure Silkscreen",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "HFMT",
+        "serviceConfigShow": "Material Type",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "RO4350B(Dk=3.48,Df=0.0037)",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "ZYF300CA-P(Dk=3.0,Df=0.0018)",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "ZYF300CA-C(Dk=2.94,Df=0.0016)",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "ZYF265D(Dk=2.65,Df=0.0019)",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "ZYF255DA(Dk=2.55,Df=0.0018)",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "OU_BO",
+        "serviceConfigShow": "X-out board",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Not Accept",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Accept",
+            "defaultOption": true
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "PK_BOX",
+        "serviceConfigShow": "Package Box",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "With JLCPCB logo",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Blank box",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "CT",
+        "serviceConfigShow": "Copper Type",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Electro-deposited",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Rolled Annealed",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "CTC",
+        "serviceConfigShow": "Coverlay Thickness",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "PI:12.5um/AD:15um",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "PI:25um/AD:25um",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "PET:25um/AD:25um",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "PCYB",
+        "serviceConfigShow": "Coverlay Color",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Yellow",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Black",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "White",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Transparent",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "PIT",
+        "serviceConfigShow": "Polyimide Thickness",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "0.1mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.15mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.20mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.225mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.25mm",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "FRT",
+        "serviceConfigShow": "FR4 Thickness",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "0.1mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.2mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.4mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.6mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.8mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "1.0mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "1.2mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "1.6mm",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "STT",
+        "serviceConfigShow": "Stainless Steel Thickness",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "0.1mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.2mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "0.3mm",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "3MT",
+        "serviceConfigShow": "3M Tape Thickness",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "3M468 ( 0.13mm )",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "tesa8854 (HT, 0.1mm)",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "3M9077 ( HT,0.05mm)",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "ESF",
+        "serviceConfigShow": "EMI Shielding Film",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Without",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Both sides ( Black ,18um )",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Single side ( Black ,18um )",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "IR",
+        "serviceConfigShow": "Inspection Report",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Final Inspection Report",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Reliability Test Report",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Electrical Test Report",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Microsection Analysis Report",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "ROHS Test Report",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Nickel Corrosion Test Report",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "SEM Inspection Report",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Ionic Contamination Test Report",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "CM",
+        "serviceConfigShow": "Cutting Method",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Laser Cutting",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Punching",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "ST",
+        "serviceConfigShow": "Substrate Type",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "25µm dielectric thickness",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "50µm dielectric thickness",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Transparent",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "BOT",
+        "serviceConfigShow": "Board Outline Tolerance",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "±0.2mm(Regular)",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "±0.1mm(Precision)",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "SC_PR",
+        "serviceConfigShow": "Silkscreen on Stiffener",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "GF_CT",
+        "serviceConfigShow": "Gold Fingers",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "ITR",
+        "serviceConfigShow": "Impedance Test Report",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "ME_TR",
+        "serviceConfigShow": "Edge Plating",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "N2B",
+        "serviceConfigShow": "Need 2D Barcode",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "Don't Add",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "No Requirement",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Specify Position",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "2DBS",
+        "serviceConfigShow": "2D Barcode Size",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "5*5mm",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "8*8mm",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "10*10mm",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "UL",
+        "serviceConfigShow": "UL Marking",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes (Any Position)",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "Yes (Specify Position)",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "QRCPT",
+        "serviceConfigShow": "QR Code Print Type",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "2D barcode Only",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Number Only",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "2D barcode & Number",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "CKHE",
+        "serviceConfigShow": "Countersink Hole",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "90°",
+            "defaultOption": false
+          },
+          {
+            "configOptionShow": "135°",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "BKDG",
+        "serviceConfigShow": "Backdrill",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "HIC",
+        "serviceConfigShow": "Humidity Indicator Card",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "FRT_HTP",
+        "serviceConfigShow": "FR4 Stiffener Lift Tab",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "THREE_MT_HTP",
+        "serviceConfigShow": "3M Tape Pull Tab",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "PIT_HTP",
+        "serviceConfigShow": "PI Stiffener Lift Tab",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "PBM",
+        "serviceConfigShow": "Polymide base material",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "25um",
+            "defaultOption": true
+          }
+        ]
+      },
+      {
+        "serviceConfigCode": "STT_HTP",
+        "serviceConfigShow": "Stencil Stiffener Lift Tab",
+        "configOptionInfoList": [
+          {
+            "configOptionShow": "No",
+            "defaultOption": true
+          },
+          {
+            "configOptionShow": "Yes",
+            "defaultOption": false
+          }
+        ]
+      }
+    ],
+    "serviceConfigFeeInfo": [
+      {
+        "serviceConfigCode": "PPBP",
+        "serviceConfigShow": "Paper between PCBs",
+        "serviceFee": 0,
+        "configOptionName": null,
+        "configOptionShow": "No"
+      }
+    ],
+    "gerberTop": null,
+    "gerberBottom": null
+  }
+}

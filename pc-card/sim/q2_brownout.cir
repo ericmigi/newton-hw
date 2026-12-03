@@ -1,0 +1,38 @@
+* Q2 - brown-out / quick re-insert after a normal start.  ngspice -b q2_brownout.cir
+* mode 0: the SLOT SUPPLY dips; V5 floats behind D1 and decays through its loads (what a real
+*         supply dip or a pulled card does).
+* mode 1: V5 itself is forced to the dip level through 50 mohm (the literal question; nothing on
+*         the card can do this short of a fault on V5, so read it as a worst case).
+.param vdip = 0
+.param dur = 10m
+.param mode = 0
+.param t0 = 40m
+.param te = 100u
+.param tend = {t0+dur+2*te+60m}
+.csparam t0 = {t0}
+.csparam tend = {tend}
+.csparam tm = {tend-20u}
+.include board.inc
+Vs src 0 PWL(0 0 1m 5 {t0} 5 {t0+te} {vdip} {t0+te+dur} {vdip} {t0+2*te+dur} 5)
+Rs src vslot 0.1
+Rusb vbus 0 1MEG
+Vg g 0 PWL(0 0 {t0} 0 {t0+1u} {mode} {t0+te+dur} {mode} {t0+te+dur+1u} 0)
+Sf v5 src g 0 SWF
+Bvr vr 0 V = v(res)*v(p3v3)
+.control
+tran 5u $&tend 0 20u
+meas tran min_v5 min v(v5) from=$&t0 to=$&tend
+meas tran min_1v2 min v(p1v2) from=$&t0 to=$&tend
+meas tran min_pll min v(vccpll) from=$&t0 to=$&tend
+meas tran min_3v3 min v(p3v3) from=$&t0 to=$&tend
+meas tran t_res integ v(res) from=$&t0 to=$&tend
+meas tran t_runv integ v(runv) from=$&t0 to=$&tend
+meas tran v3_max_res max v(vr) from=$&t0 to=$&tend
+meas tran t_core_up when v(vccpll)=0.5 rise=2
+meas tran v3_at_core_up find v(p3v3) when v(vccpll)=0.5 rise=2
+meas tran t_buck_restart when v(buckrun)=0.5 rise=2
+meas tran en_max_dip max v(buck_en) from=$&t0 to=$&tend
+meas tran v3_end find v(p3v3) at=$&tm
+meas tran pll_end find v(vccpll) at=$&tm
+.endc
+.end

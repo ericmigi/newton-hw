@@ -1,0 +1,18 @@
+.venv/
+build/
+reference/
+pc-card/tools/bin/
+*-backups/
+*.lck
+fp-info-cache
+# earlier revisions and superseded scripts stay local
+pc-card/rev-a/
+pc-card/rev-b/
+pc-card/rev-c/
+pc-card/gen_sch.py
+pc-card/buslogic.py
+pc-card/tools/buslogic.py
+pc-card/sim/out/
+*.kicad_prl
+__pycache__/
+.DS_Store

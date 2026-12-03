@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "newton_card")(type "KiCad")(uri "${KIPRJMOD}/lib/newton_card.kicad_sym")(options "")(descr ""))
+)

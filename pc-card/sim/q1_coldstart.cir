@@ -1,0 +1,25 @@
+* Q1 - rail order on a cold start from the slot.  ngspice -b q1_coldstart.cir
+.param tr = 1m       $ slot supply ramp 0 -> 5 V
+.param tend = 60m
+.csparam tend = {tend}
+.csparam tm = {tend-20u}
+.include board.inc
+Vs src 0 PWL(0 0 {tr} 5)
+Rs src vslot 0.1
+Rusb vbus 0 1MEG
+.control
+tran 5u $&tend 0 20u
+meas tran t_1v2_0v5 when v(p1v2)=0.5 rise=1
+meas tran t_1v2_1v14 when v(p1v2)=1.14 rise=1
+meas tran t_pll_0v5 when v(vccpll)=0.5 rise=1
+meas tran t_pll_1v14 when v(vccpll)=1.14 rise=1
+meas tran t_3v3_start when v(p3v3)=0.05 rise=1
+meas tran t_3v3_0v5 when v(p3v3)=0.5 rise=1
+meas tran pll_at_3v3_start find v(vccpll) when v(p3v3)=0.05 rise=1
+meas tran v5_at_3v3_start find v(v5) when v(p3v3)=0.05 rise=1
+meas tran t_res integ v(res) from=0 to=$&tend
+meas tran t_runv integ v(runv) from=0 to=$&tend
+meas tran en_max_early max v(buck_en) from=0 to=2m
+meas tran v3_end find v(p3v3) at=$&tm
+.endc
+.end

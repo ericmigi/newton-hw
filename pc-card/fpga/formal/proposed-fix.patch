@@ -1,0 +1,53 @@
+--- linkcard.v	2026-12-01 17:38:59
++++ linkcard.v (proposed)	2026-12-01 17:55:40
+@@ -118,8 +118,8 @@
+     reg  reading_q = 0, writing_q = 0;
+     wire rd_start = reading & ~reading_q, wr_start = writing & ~writing_q;
+     // a cycle that ends by its strobe or CE# going away is done; reset or a second strobe is not
+-    wire rd_end = reading_q & ~reading & ~off & ~conflict;
+-    wire wr_end = writing_q & ~writing & ~off & ~conflict;
++    wire rd_end = reading_q & ~reading & ~off & ~conflict & armed;
++    wire wr_end = writing_q & ~writing & ~off & ~conflict & armed;
+ 
+     // ---- memories
+     reg [7:0] cis [0:511];
+@@ -139,9 +139,9 @@
+     reg [9:0] a3; reg odd3, reg3, ce2_1;
+     reg t_data = 0, pres_had = 0;                               // this read is of DATA; a byte was shown
+     reg [8:0] t_wa; reg t_wattr, t_wlive, t_wodd;               // the write in hand
+-    reg wr_go = 0, selq = 0; reg [7:0] wr_d;
++    reg wr_go = 0, selq = 0, m2h_clr = 0; reg [7:0] wr_d;
+     wire now_data = ~odd & ~is_attr & is_live & a2[9:1] == 9'h008;
+-    wire rd_pop = rd_end & t_data & pres_had;
++    wire rd_pop = rd_end & t_data & pres_had & ~m2h_clr;
+     wire m2h_push;                                              // the MCU queues a byte this clock (below)
+     wire live3 = (reg3 ? cfg_mem : io_mode) & ~dead;
+     always @(posedge clk) begin
+@@ -150,7 +150,8 @@
+         cis_q <= cis[a1[9:1]]; hreg_q <= hreg[a1[4:1]];
+         m2h_q <= m2h[m2h_r[FIFO_BITS-1:0]]; h2m_q <= h2m[h2m_r[FIFO_BITS-1:0]];
+         a3 <= a1; odd3 <= a1[0] & ce2_1; reg3 <= s_reg[0];
+-        if (rd_pop) pres_had <= m2h_count != 1 | m2h_push;       // what the next read will find
++        if (m2h_clr | dead) pres_had <= 0;                       // a flush: nothing is being shown any more
++        else if (rd_pop) pres_had <= m2h_count != 1 | m2h_push;       // what the next read will find
+         else if (!reading) pres_had <= ~m2h_empty;
+         if (reading) selq <= s_reg[1] | ~s_ior[1];              // which candidate this read shows
+         if (rd_start) t_data <= now_data;
+@@ -194,7 +195,7 @@
+     wire k_rise = k_s[2:1] == 2'b01, k_fall = k_s[2:1] == 2'b10, active = ~s_s[1];
+     reg [2:0] bitn = 0; reg [7:0] sh_in, sh_out = 0, cmd = 0, rx_byte, snap = 0, snap_cmd = 0, left = 0; reg [15:0] snap_len = 0;
+     reg [8:0] addr; reg [1:0] nbyte = 0;                        // nbyte stops at 3
+-    reg got = 0, mcu_pop = 0, m2h_clr = 0;
++    reg got = 0, mcu_pop = 0;
+     reg cmd_new = 0, was_off = 1, aborted = 0, ovf = 0;
+     wire hold = was_off | aborted | dead;                       // the MCU's answers are stale
+     assign miso = active ? sh_out[7] : 1'bz;
+@@ -264,7 +265,7 @@
+                 4'h5: begin if (wr_d[0]) irq_pend <= 0; irq_en <= wr_d[7]; end
+                 4'h6: len_lo <= wr_d;
+                 4'h7: len_hi <= wr_d;
+-                4'h8: if (h2m_full) ovf <= 1; else begin h2m[h2m_w[FIFO_BITS-1:0]] <= wr_d; h2m_w <= h2m_w + 1'b1; end
++                4'h8: if (dead) ; else if (h2m_full) ovf <= 1; else begin h2m[h2m_w[FIFO_BITS-1:0]] <= wr_d; h2m_w <= h2m_w + 1'b1; end
+                 default: ;
+             endcase
+         end
