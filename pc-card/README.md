@@ -156,6 +156,18 @@ model, the FPGA bitstream, the two quotes and the stock answer as JLC returned t
   would need no driver, at the price of serial-card speed.
 - **Dropping the FPGA**, if the rig shows PIO with WAIT# is fast enough on a real eMate.
 
+## Licence
+
+Apache License 2.0 ([LICENSE](LICENSE)) for everything written for this project: the generator scripts, the
+FPGA logic and its checks, the simulations, the documents and the board design they produce.
+
+Not ours, and under their own terms:
+
+- `lib/newton_card.pretty/PCMCIA_68_Straddle.kicad_mod`: from the Sakura Amiga card, CC BY-SA 4.0.
+- The rest of `lib/`: symbols, footprints and 3D models of JLCPCB parts as EasyEDA/LCSC publish them.
+- The processor's placement and tracks on the board: copied from Raspberry Pi's RP2350B minimal design.
+- `emulator/`: a patch against the newton-re reconstruction; it follows that project's terms.
+
 ## Layout of this folder
 
 | Path | What |
